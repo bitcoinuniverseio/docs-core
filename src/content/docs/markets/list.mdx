@@ -1,8 +1,8 @@
 ---
 title: 'Task: list an asset'
 description: >-
-  Sell an asset in Core in four steps: choose it, set a price, approve in your
-  wallet, and see it go live once it passes its checks.
+  Sell in Core in four steps: choose what you own, set a price, see what you
+  get, and sign in your wallet.
 sidebar:
   order: 4
 ---
@@ -12,77 +12,64 @@ import TradeSteps from '../../../components/TradeSteps.astro';
 
 <TradeSteps side="sell" />
 
-:::caution[Ordex listings are hard to take back]
+## Sell a name
 
-On [Ordex](/docs-core/markets/ordex/) you cannot cancel a listing or change its
-price yourself. To change the terms, publish a new signed order. Check the
-price carefully before you approve.
+1. Connect your wallet, then open **Trade** and choose **Names**.
+2. Press **Sell**. You see the names your wallet owns.
+3. Enter a price in BTC. The lowest price is 20,000 sats.
+4. Read **You get**. That is your price after the service fee.
+5. Press **List** and sign. This signs a message, so there is no network fee.
+
+Your name now shows **Listed** with its price. When it sells, the buyer pays
+your wallet's payment address directly.
+
+**You get** is the figure to trust. It is worked out for your price, before you
+sign.
+
+## Change the price or stop selling
+
+- **New price:** press **Sell** again, enter it, and press **Update**.
+- **Stop selling:** find your name in the market and press **Delist**.
+
+You cannot do either while a buyer is paying.
+
+## Listings on Ordex
+
+:::caution[A signed Ordex order can outlive its listing]
+
+Open **My listings** and press **Remove** to take a listing off Ordex. Anyone
+who already has the signed order can still complete it, until you spend the
+output yourself.
 
 :::
 
-## What you need
+Check the price carefully before you sign. [How Ordex works](/docs-core/markets/ordex/)
 
-- **A supported wallet** that holds the asset, on the right network and account.
-- **A little Bitcoin** for the network fee, kept apart from the asset.
-- **A protocol you can list.** Twenty of the 29 support it. See the
-  [support matrix](/docs-core/protocols/support-matrix/).
-- **For ARC-20, one available lot.** It sells whole. Core never splits it or
-  spends it as change.
+## Other markets
 
-## Can I cancel it?
-
-That depends on where the listing lives.
-
-| Listed | Your listing is | To cancel |
-| --- | --- | --- |
-| In Core | An offer you signed, recorded by Core and tied to that exact asset output | [Delist it](/docs-core/markets/update-and-delist/) in Core |
-| Outside provider | An order made with that provider | Cancel with the provider |
-| Ordex | A signed public offer | You cannot. Only an operator can withdraw it |
-
-Protocol pages call these `in-app-execution`, `external-execution` and
-`psbt-routing-only`.
-
-## What is checked before it goes live
-
-If anything does not match what you reviewed, the listing is blocked.
-
-- You own the asset, and it is unspent and confirmed.
-- The asset, ticker and amount are the ones you saw.
-- The index that reads the asset is up to date.
-- Nothing else is stored in the same output, where the protocol needs that.
-- Nothing changed after you signed: owner, output, price or signature.
-
-Ordex also confirms that Core and the ordinals index agree on the same block.
-Each [protocol page](/docs-core/protocols/support-matrix/) lists its exact
-checks.
-
-## Check that it is live
-
-1. Reload Portfolio. The card shows your listing.
-2. Open that protocol's market and find it.
-3. Look for it in the activity feed.
+Some markets are view only, and some are closed for now. If there is no working
+**Sell** or **List** button, you cannot list there today. See the
+[support matrix](/docs-core/protocols/support-matrix/).
 
 ## If something goes wrong
 
-| You see | Why | What to do |
-| --- | --- | --- |
-| Unlock and reconnect | Your wallet is locked. Nothing was prepared | Unlock it and reconnect |
-| Not listed after you signed | A check did not match | Refresh and read the reason. Trying again cannot list it twice |
-| Ordex will not verify it | A Bitcoin or ordinals reader is down | Wait. Existing listings stay up |
-| List is disabled | That market is not ready | Read the reason, then refresh |
+| You see | What to do |
+| --- | --- |
+| No names | Check that you connected the wallet that holds the name |
+| This wallet does not own that name | Connect the wallet that does |
+| A buyer is completing a purchase of this name | Wait. If they do not pay, it opens again |
 
 ## Learn more
 
 - [Update or delist](/docs-core/markets/update-and-delist/)
 - [Manage assets from Portfolio](/docs-core/portfolio/manage-assets/)
-- [Marketplace v1 gates](/docs-core/markets/marketplace-v1/)
 
 ---
 
 <Provenance
   repo="bitcoinuniverseio/core (private)"
-  source="Marketplace v1 action flow, backend/packages/ecosystem-contracts"
-  chain="bitcoin, dogecoin"
+  source="Production release f1e3294: Names market pages, checkout quote and API, Ordex listings page"
+  chain="bitcoin"
   network="mainnet"
-  verified="2026-09-01"
+  verified="2026-12-23"
 />

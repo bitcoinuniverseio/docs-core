@@ -1,96 +1,86 @@
 ---
 title: 'Task: buy a listing'
 description: >-
-  Buy an asset in Core in four steps: pick a listing, check the total and the
-  address, approve in your wallet, and see it arrive.
+  Buy in Core in four steps: pick a listing, check the price, fee and total,
+  confirm in your wallet, and wait for the payment to confirm.
 sidebar:
   order: 3
 ---
 
+import { Image } from 'astro:assets';
 import Provenance from '../../../components/Provenance.astro';
 import TradeSteps from '../../../components/TradeSteps.astro';
+import quoteLight from '../../../assets/shots/names-quote-light.webp';
+import quoteDark from '../../../assets/shots/names-quote-dark.webp';
 
 <TradeSteps side="buy" />
 
-:::caution[Before you approve]
+## Check the quote
+
+<figure>
+  <Image class="light:sl-hidden" src={quoteDark} alt="Checkout for the name dude. Price 0.80000 BTC, fee 0.01200 BTC, total 0.81200 BTC, plus network fee." />
+  <Image class="dark:sl-hidden" src={quoteLight} alt="Checkout for the name dude. Price 0.80000 BTC, fee 0.01200 BTC, total 0.81200 BTC, plus network fee." />
+  <figcaption>A real quote from the Names market on 23 December 2026. Yours will differ.</figcaption>
+</figure>
+
+| Line | What it is |
+| --- | --- |
+| Price | What the seller asks |
+| Fee | The service fee for this listing |
+| Network fee | Paid to Bitcoin miners. It is an estimate, or a note that it is added on top |
+| Total | What you pay |
+
+Go by the amounts on your own checkout, not by a percentage you read somewhere.
+
+:::caution[Before you confirm]
 
 - A sent payment cannot be undone.
-- Nothing is reserved for you. The first buyer gets it.
 - Core cannot tell you who the seller is or what the asset is worth.
 - If someone is rushing you, stop.
 
 :::
 
-## What you need
+## Buy a name
 
-- **A supported wallet**, from its own official site, on the right network and
-  account.
-- **Bitcoin to spend**, kept apart from any output that holds an asset. It
-  covers the price, the service fee and the network fee.
-- **A protocol you can buy.** Nineteen of the 29 support it. See the
-  [support matrix](/docs-core/protocols/support-matrix/).
+1. Connect your wallet, then open **Trade** and choose **Names**.
+2. Press **Buy** beside a name. A name with **View** is sold on its own market.
+3. Check the price, the fee and the total. Press **Buy**.
+4. Sign to reserve the name. It is held for you for 30 minutes.
+5. Confirm the payment in your wallet.
 
-Core checks the listing again before you sign.
+You pay first. The name moves to you after the payment has one confirmation.
+Until then you see **Pending**.
 
-## Buying on Ordex
+## Other markets
 
-[Ordex](/docs-core/markets/ordex/) checks and routes the trade, but does not
-pay, sign or send it for you. That is why the matrix lists `buy` as not
-supported. You finish in your own wallet:
+Some markets are view only, and some are closed for now. If there is no working
+**Buy** button, you cannot buy there today. See the
+[support matrix](/docs-core/protocols/support-matrix/).
 
-1. **Have two small outputs ready.** The purchase needs them, and they come
-   back to you in the same transaction.
-2. **Review.** You also see the seller's proceeds, the Ordex fee, the creator
-   royalty and your change.
-3. **Approve.** The seller's part is already signed and is never touched.
-4. **Send.** Ordex first proves the asset moves to you, checks that no runes
-   are burned, and asks Bitcoin Core whether it would accept the transaction.
-   Nothing reaches the network until you send, and only the checked bytes go.
-
-<details>
-<summary>What Ordex proves about a listing</summary>
-
-Each listing states how far its check goes. Where a balance is not read, look
-it up in a wallet you trust before you sign.
-
-| Scope | Families | What is proved |
-| --- | --- | --- |
-| Inscription position | Ordinals, Bitmap, Names, OP Inscriptions, OP Names, Taproot OP_DROP | Where the inscription sits right now, read from the ordinals index |
-| Inscription position only | BRC-20, TAP, DMT, UNAT, OP-20, Mezcal, DUST20 | Where the inscription sits. Token balances and transfer state are **not** read |
-| Output is unspent | Bitcoin PSBT, ARC-20, Runes, Alkanes | That the exact output is unspent and the ask is built around it. Balances carried by the output are **not** read |
-
-</details>
-
-## Check that it arrived
-
-1. Match the address on the review screen to one you control.
-2. Once confirmed, open the asset in Portfolio or look up your address.
-3. For a large amount, wait for more than one confirmation.
-   [How many to wait for](/docs-core/protocols/confirmation-and-reorg/)
+[Ordex](/docs-core/markets/ordex/) has its own review screen. It also shows the
+creator royalty, your change and the address the asset goes to.
 
 ## If something goes wrong
 
-| You see | Why | What to do |
-| --- | --- | --- |
-| Refused over runes | It would burn runes, or an output has not been checked for them | Do not work around it. It is preventing a loss |
-| A wallet holding no small outputs | Ordex needs two | Make two small ordinary outputs first |
-| Buy is disabled | A live check failed | Read the reason, then refresh |
-| Market **unavailable** | Core could not read it | Try later, or use the protocol's own explorer |
-| Already sold | Someone was first | Refresh the listings |
-| A check failed after you signed | Owner, output, fee or signature did not match | Refresh before you retry |
+| You see | What to do |
+| --- | --- |
+| Nothing to show right now | The market did not load. Press **Retry** |
+| Insufficient BTC balance | Add Bitcoin for the price, the fee and the network fee |
+| Reserved | Another buyer is paying. If they do not, the name opens again |
+| Pending | The payment is waiting for its first confirmation |
 
 ## Learn more
 
-- [Asset-bearing outputs](/docs-core/explorer/asset-bearing-outputs/)
 - [Transaction safety](/docs-core/wallets/transaction-safety/)
 - [Market safety](/docs-core/wallets/market-safety/)
+- [How many confirmations to wait for](/docs-core/protocols/confirmation-and-reorg/)
 
 ---
 
 <Provenance
   repo="bitcoinuniverseio/core (private)"
-  source="Marketplace v1 action flow, Ordex authority, backend/packages/ecosystem-contracts"
-  chain="bitcoin, dogecoin"
+  source="Production release f1e3294: Names market pages, checkout quote and API, Ordex listings page"
+  chain="bitcoin"
   network="mainnet"
-  verified="2026-09-01"
+  verified="2026-12-23"
 />

@@ -1,35 +1,13 @@
 ---
 /*
- * Buying or selling, in pictures: four steps, then the review screen with
- * sample amounts. The drawings are decoration. The captions carry the meaning.
+ * Buying or selling in four pictures. The drawings are decoration. The captions
+ * carry the meaning. Fees are never drawn here: they belong to a live quote.
  */
 interface Props {
   side: 'buy' | 'sell';
 }
 
 const { side } = Astro.props;
-
-const review = {
-  buy: {
-    rows: [
-      ['Asset and quantity', '1 inscription'],
-      ['Price', '1,000,000 sats'],
-      ['Service fee, 1.5%', '15,000 sats'],
-      ['Network fee, 6 sat/vB', '1,200 sats'],
-    ],
-    total: ['You pay', '1,016,200 sats'],
-    after: ['Arrives at', 'Your own address'],
-  },
-  sell: {
-    rows: [
-      ['Asset and quantity', '1 inscription'],
-      ['Price', '1,000,000 sats'],
-      ['Service fee, 1.5%', '-15,000 sats'],
-    ],
-    total: ['You receive', '985,000 sats'],
-    after: null,
-  },
-}[side];
 ---
 
 <div class="not-content trade">
@@ -49,7 +27,7 @@ const review = {
             <path class="hand" d="M88 74l17 7-7 3-3 8z" />
           </svg>
           <strong>Pick it</strong>
-          <span>Open a listing and choose Buy.</span>
+          <span>Open a market and press Buy.</span>
         </li>
         <li>
           <svg viewBox="0 0 160 110" aria-hidden="true">
@@ -61,7 +39,7 @@ const review = {
             <path class="handle" d="M123 78l12 13" />
           </svg>
           <strong>Check it</strong>
-          <span>Read the total and the address.</span>
+          <span>Read the price, the fee and the total.</span>
         </li>
         <li>
           <svg viewBox="0 0 160 110" aria-hidden="true">
@@ -72,7 +50,7 @@ const review = {
             <path class="sign" d="M42 72c6-16 11-16 10-4s8 6 11-3 6 8 11 5 7-3 12-1" />
           </svg>
           <strong>Approve it</strong>
-          <span>Your wallet signs only your part.</span>
+          <span>Confirm in your wallet.</span>
         </li>
         <li>
           <svg viewBox="0 0 160 110" aria-hidden="true">
@@ -83,7 +61,7 @@ const review = {
             <path class="handle" d="M80 44v14M74 53l6 6 6-6" />
           </svg>
           <strong>Own it</strong>
-          <span>It arrives at your address.</span>
+          <span>It is yours after the payment confirms.</span>
         </li>
       </Fragment>
     ) : (
@@ -98,7 +76,7 @@ const review = {
             <rect class="soft" x="110" y="58" width="18" height="24" rx="5" />
           </svg>
           <strong>Choose it</strong>
-          <span>Open an asset you hold and choose List.</span>
+          <span>Press Sell and pick what you own.</span>
         </li>
         <li>
           <svg viewBox="0 0 160 110" aria-hidden="true">
@@ -108,7 +86,7 @@ const review = {
             <path class="tick inverse" d="M101 45v20M92 52l9-9 9 9" />
           </svg>
           <strong>Price it</strong>
-          <span>Enter what you want for it.</span>
+          <span>Enter a price. See what you get.</span>
         </li>
         <li>
           <svg viewBox="0 0 160 110" aria-hidden="true">
@@ -119,7 +97,7 @@ const review = {
             <path class="sign" d="M42 72c6-16 11-16 10-4s8 6 11-3 6 8 11 5 7-3 12-1" />
           </svg>
           <strong>Approve it</strong>
-          <span>Your wallet signs only what you reviewed.</span>
+          <span>Sign in your wallet.</span>
         </li>
         <li>
           <svg viewBox="0 0 160 110" aria-hidden="true">
@@ -131,22 +109,11 @@ const review = {
             <rect class="soft" x="102" y="62" width="20" height="24" rx="4" />
           </svg>
           <strong>It is live</strong>
-          <span>Buyers see it once it passes its checks.</span>
+          <span>Buyers can now see it.</span>
         </li>
       </Fragment>
     )}
   </ol>
-
-  <figure>
-    <figcaption>What to check before you approve <span>Sample amounts</span></figcaption>
-    <dl>
-      {review.rows.map(([label, value]) => (
-        <div><dt>{label}</dt><dd>{value}</dd></div>
-      ))}
-      <div class="total"><dt>{review.total[0]}</dt><dd>{review.total[1]}</dd></div>
-      {review.after && <div><dt>{review.after[0]}</dt><dd>{review.after[1]}</dd></div>}
-    </dl>
-  </figure>
 </div>
 
 <style>
@@ -243,52 +210,6 @@ const review = {
   }
   .inverse {
     stroke: var(--bu-surface);
-  }
-
-  figure {
-    margin: 1.5rem 0 0;
-    padding: 1.25rem;
-    border: 1px solid var(--bu-grid-strong);
-    border-radius: 14px;
-    background: var(--bu-surface-raised);
-  }
-  figcaption {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem 1rem;
-    justify-content: space-between;
-    font-weight: 700;
-    color: var(--sl-color-white);
-  }
-  figcaption span {
-    font-size: 0.85rem;
-    font-weight: 400;
-    color: var(--sl-color-gray-2);
-  }
-  dl {
-    margin: 0.75rem 0 0;
-  }
-  dl div {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 0 1rem;
-    padding-block: 0.55rem;
-    border-top: 1px solid var(--bu-grid);
-  }
-  dt {
-    color: var(--sl-color-gray-2);
-  }
-  dd {
-    margin: 0;
-    font-variant-numeric: tabular-nums;
-    color: var(--sl-color-white);
-  }
-  .total dt,
-  .total dd {
-    font-size: 1.2rem;
-    font-weight: 700;
-    color: var(--sl-color-white);
   }
 
   @media (min-width: 72rem) {

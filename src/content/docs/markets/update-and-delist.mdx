@@ -38,9 +38,9 @@ Three cases are worth naming, in the registry's own words:
   and relisted; no atomic listing update is implemented*. Delist, then list
   again at the new price.
 - **Ordex**: *does not mutate signed PSBT terms; publish a new signed order
-  instead*. And separately, *withdrawal is an operator-admin action; no public
-  seller cancellation authorization is implemented*. An Ordex ask is not
-  something you can take down yourself.
+  instead*. You can take your own listing down with **Remove** under **My
+  listings**. Anyone who already has the signed order can still complete it
+  until you spend the output yourself.
 - **Read-only protocols**: neither, and no gate would change it.
 
 The [support matrix](/docs-core/protocols/support-matrix/) has every row.
