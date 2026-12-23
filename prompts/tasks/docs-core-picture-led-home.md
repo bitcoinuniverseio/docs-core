@@ -2,9 +2,9 @@
 
 STATUS: active
 OWNER: core-design-worktree (claude-jobs/core/design)
-UPDATED: 2026-12-23T05:05:50Z
-DONE: PR #81 is open into develop. Home, tour and first five minutes lead with current screens. Checks, build, axe and links passed locally on all three.
-NEXT: Merge once production serves Core 1e18a7b0b or later, then check the published pages.
+UPDATED: 2026-12-23T06:06:41Z
+DONE: PR #81 passed CI at 98ce5d155, including the full accessibility audit. Home, tour and first five minutes lead with current screens.
+NEXT: Merge into develop once production serves Core 1e18a7b0b or later, then check the published pages.
 BLOCKER: Production still serves Core f1e3294, an older interface than the screens show.
 REF: https://github.com/bitcoinuniverseio/docs-core/pull/81
 
