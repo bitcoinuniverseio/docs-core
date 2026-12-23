@@ -2,8 +2,8 @@
 
 STATUS: active
 OWNER: core-design-worktree (claude-jobs/core/design)
-UPDATED: 2026-12-23T03:26:18Z
-DONE: PR #81 is open into develop. Home and tour lead with current screens. Checks, build, axe and links passed locally on both pages.
+UPDATED: 2026-12-23T05:05:50Z
+DONE: PR #81 is open into develop. Home, tour and first five minutes lead with current screens. Checks, build, axe and links passed locally on all three.
 NEXT: Merge once production serves Core 1e18a7b0b or later, then check the published pages.
 BLOCKER: Production still serves Core f1e3294, an older interface than the screens show.
 REF: https://github.com/bitcoinuniverseio/docs-core/pull/81
@@ -17,6 +17,7 @@ REF: https://github.com/bitcoinuniverseio/docs-core/pull/81
 ## Paths
 
 - src/content/docs/index.mdx
+- src/content/docs/start/first-five-minutes.mdx
 - src/content/docs/start/product-tour.mdx
 - src/components/HomeShowcase.astro (new)
 - src/components/Shot.astro (new)
