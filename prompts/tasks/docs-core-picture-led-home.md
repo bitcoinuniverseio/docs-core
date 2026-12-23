@@ -1,21 +1,26 @@
-# Picture-led docs home
+# Picture-led docs home and tour
 
 STATUS: active
 OWNER: core-design-worktree (claude-jobs/core/design)
-UPDATED: 2026-12-23T03:01:40Z
-DONE: Measured the live home page: 767 words and no picture of the product.
-NEXT: Lead with current screenshots, protocol logos and a key for reading values, then open a PR.
-BLOCKER: none
-REF: bitcoinuniverseio/core PR #923
+UPDATED: 2026-12-23T03:26:18Z
+DONE: PR #81 is open into develop. Home and tour lead with current screens. Checks, build, axe and links passed locally on both pages.
+NEXT: Merge once production serves Core 1e18a7b0b or later, then check the published pages.
+BLOCKER: Production still serves Core f1e3294, an older interface than the screens show.
+REF: https://github.com/bitcoinuniverseio/docs-core/pull/81
 
 ## Requirements
 
-- The home page shows the product before it explains it.
+- The home page and the tour show the product before they explain it.
 - Facts that leave the home page stay available on the page that owns them.
 - Light, dark, phone and desktop. All docs checks pass.
 
 ## Paths
 
 - src/content/docs/index.mdx
+- src/content/docs/start/product-tour.mdx
 - src/components/HomeShowcase.astro (new)
+- src/components/Shot.astro (new)
+- src/components/Footer.astro
+- src/components/LiveReadout.astro (removed)
 - src/assets/home/ (new)
+- src/assets/shots/
