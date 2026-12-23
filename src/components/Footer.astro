@@ -13,17 +13,25 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 <div class="bu-footer-note">
   <p>
-    Core documentation, published from
-    <a href="https://github.com/bitcoinuniverseio/docs-core">bitcoinuniverseio/docs-core</a>.
-    Nothing here is loaded from a third-party origin, and no analytics or
-    tracker runs on this site.
+    No trackers and nothing loaded from other sites.{' '}
+    <a href="https://github.com/bitcoinuniverseio/docs-core">Source on GitHub</a>
   </p>
   <ul>
     <li><a href="https://www.bitcoinuniverse.io">Open Core</a></li>
     <li><a href="https://docs.bitcoinuniverse.io">Bitcoin Universe docs portal</a></li>
-    <li><a href={`${base}/api/health/`}>Live status contract</a></li>
+    <li><a href={`${base}/api/health/`}>Health API</a></li>
     <li><a href={`${base}/reference/changelog/`}>Changelog</a></li>
     <li><a href={`${base}/reference/support/`}>Support</a></li>
     <li><a href="https://github.com/bitcoinuniverseio/docs-core/security/advisories/new">Report a security issue</a></li>
   </ul>
 </div>
+
+<style>
+  .bu-footer-note a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2rem;
+    color: var(--sl-color-accent-high);
+    text-underline-offset: 0.2em;
+  }
+</style>
