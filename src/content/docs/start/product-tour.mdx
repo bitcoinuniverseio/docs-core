@@ -1,143 +1,91 @@
 ---
 title: Product tour
 description: >-
-  Real captures of Core running at www.bitcoinuniverse.io with no wallet
-  connected: the home screen, the coverage page, an Ordinals market, a market
-  whose reader failed, the address explorer, and Portfolio before connecting.
+  Core in pictures, with no wallet connected: home, a market, the Explorer,
+  creating on Bitcoin, Portfolio and the list of protocols.
 sidebar:
   order: 5
 ---
 
-import { Image } from 'astro:assets';
 import Provenance from '../../../components/Provenance.astro';
-import homeLight from '../../../assets/shots/home-light.webp';
-import homeDark from '../../../assets/shots/home-dark.webp';
-import homeMobile from '../../../assets/shots/home-light-mobile.webp';
-import coverageLight from '../../../assets/shots/coverage-light.webp';
-import coverageDark from '../../../assets/shots/coverage-dark.webp';
-import marketsOrdinals from '../../../assets/shots/markets-ordinals-light.webp';
-import marketsRunes from '../../../assets/shots/markets-runes-light.webp';
-import explorer from '../../../assets/shots/explorer-light.webp';
-import portfolio from '../../../assets/shots/portfolio-disconnected-light.webp';
+import Shot from '../../../components/Shot.astro';
+
+These are real screens, with no wallet connected. They follow your light or
+dark setting.
+
+## Home
+
+Type what you want to do, or pick a shortcut.
+
+<figure class="shot">
+  <Shot name="home" alt="The home screen. A box asks what you want to do, with shortcuts to buy Runes, buy Ordinals, inscribe and look up an address. Protocol logos circle a Bitcoin coin." />
+</figure>
+
+## Buy and sell
+
+Pick a market, search it, and sort by price or volume. A dash means the figure
+was not read. [It never means zero](/docs-core/start/reading-the-numbers/).
+
+<figure class="shot">
+  <Shot name="market" alt="The Runes market. A table lists each rune with its logo, floor price, listings, volume, market value, supply and how much is minted." />
+</figure>
+
+[How to buy](/docs-core/markets/buy/)
+
+## Look up anything
+
+Paste a Bitcoin or Dogecoin address. You sign nothing.
+
+<figure class="shot">
+  <Shot name="explore" alt="The Explorer. A search box sits above the four latest Bitcoin blocks and a grid of protocol logos." />
+</figure>
+
+[How search works](/docs-core/explorer/search/)
+
+## Create
+
+Choose what to make: a picture, a text, a file or a token.
+
+<figure class="shot">
+  <Shot name="create" alt="The Inscribe screen. One large choice for an image, text or file, then a tile with a logo for each kind of token." />
+</figure>
+
+## Portfolio
+
+Connect a wallet to see what you hold, or look at any address without one.
+
+<figure class="shot">
+  <Shot name="portfolio" alt="Portfolio before a wallet is connected, with a button to connect one and a button to explore an address instead." />
+</figure>
+
+[What Portfolio shows](/docs-core/portfolio/portfolio/)
+
+## Every protocol
+
+Each row opens its index or its market.
+
+<figure class="shot">
+  <Shot name="coverage" alt="The Protocols page. Filters for Bitcoin and Dogecoin and a search box sit above a list of protocols with logos and buttons for their index and market." />
+</figure>
+
+[What you can do with each one](/docs-core/protocols/support-matrix/)
+
+## On a phone
+
+<div class="not-content phones">
+  <Shot name="home-mobile" alt="The home screen on a phone, with a bar for Home, Trade, Portfolio, Index and More along the bottom." sizes="16rem" />
+  <Shot name="market-mobile" alt="The Runes market on a phone, showing each rune with its price and volume." sizes="16rem" />
+</div>
+
+<style>{`
+  .phones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; max-width: 42rem; margin-block: 1.5rem 2.5rem; }
+  .phones img { width: 100%; max-width: 20rem; height: auto; margin-inline: auto; border: 1px solid var(--bu-grid-strong); border-radius: 18px; }
+`}</style>
 
 <Provenance
   repo="bitcoinuniverseio/docs-core"
   source="src/assets/shots/"
   chain="bitcoin, dogecoin"
   network="mainnet"
-  verified="2026-09-01"
+  verified="2026-12-23"
 />
-
-Every image on this page is the running product at
-`www.bitcoinuniverse.io`, captured by a script that visits the public origin,
-waits for each route to render rather than its skeleton, declines optional
-storage, and connects no wallet. None of them is a mock.
-
-## Home
-
-The first screen states how many protocols this build serves, counted from the
-same registry that builds the routes, and offers four next steps. Nothing on it
-needs a wallet.
-
-<figure class="shot">
-  <Image src={homeLight} alt="The Bitcoin Universe home screen: a headline counting the protocols this build serves, a sentence naming the families and chains with a link to the full list, and four start cards for connecting a wallet, buying, selling, and market activity." widths={[420, 840, 1440]} sizes="(max-width: 60rem) 100vw, 55rem" />
-  <figcaption>Home, light theme.</figcaption>
-</figure>
-
-Light and dark are two complete designs rather than one theme with inverted
-colours.
-
-<figure class="shot">
-  <Image src={homeDark} alt="The same home screen in dark theme, with the same headline, the same four start cards, and a graphite background." widths={[420, 840, 1440]} sizes="(max-width: 60rem) 100vw, 55rem" />
-  <figcaption>Home, dark theme.</figcaption>
-</figure>
-
-On a phone the same content stacks, and four persistent destinations sit in a
-bottom bar that never covers the page.
-
-<figure class="shot" style="max-width:22rem">
-  <Image src={homeMobile} alt="The home screen on a phone, with the headline, the start cards stacked vertically, and a bottom bar holding Home, Trade, Portfolio and More." widths={[390]} sizes="22rem" />
-  <figcaption>Home on a phone, 390 pixels wide.</figcaption>
-</figure>
-
-## Protocol coverage
-
-One page lists what this build serves, grouped by family, with the index and
-the market for each row. The counts are computed from the same registry that
-builds the navigation, so the number on the page is the number of protocols
-the application can actually open.
-
-<figure class="shot">
-  <Image src={coverageLight} alt="The protocol coverage page: totals for protocols, families, chains, and how many have an index, then every row grouped by family with links to its index and its market, and a read source named on the rows the browser fetches elsewhere." widths={[420, 840, 1440]} sizes="(max-width: 60rem) 100vw, 55rem" />
-  <figcaption>Coverage, light theme.</figcaption>
-</figure>
-
-<figure class="shot">
-  <Image src={coverageDark} alt="The same protocol coverage page in dark theme." widths={[420, 840, 1440]} sizes="(max-width: 60rem) 100vw, 55rem" />
-  <figcaption>Coverage, dark theme.</figcaption>
-</figure>
-
-That page and the [support matrix](/docs-core/protocols/support-matrix/) answer
-different questions. Coverage says what Core *reads*. The matrix says what Core
-can *do*.
-
-## A market
-
-Each protocol family has a market with the same anatomy: a family picker, the
-period the figures cover, a searchable table, and an activity feed. A figure
-the reader did not return is a dash, never a zero.
-
-<figure class="shot">
-  <Image src={marketsOrdinals} alt="The Ordinals market showing featured and top collections, a sortable collections table with floor price and volume columns, and an activity feed beside it." widths={[420, 840, 1440]} sizes="(max-width: 60rem) 100vw, 55rem" />
-  <figcaption>The Ordinals market.</figcaption>
-</figure>
-
-## A market whose reader failed
-
-This is the capture worth studying. When a reader cannot be reached, the market
-says exactly that and offers a retry. It never presents a failed read as an
-empty market.
-
-<figure class="shot">
-  <Image src={marketsRunes} alt="The Runes market showing a message that the order book did not answer so the market could not be read, with a retry link, and a table in a Market unavailable state rather than an empty table." widths={[420, 840, 1440]} sizes="(max-width: 60rem) 100vw, 55rem" />
-  <figcaption>
-    Unavailable, not empty. Compare it with a market that answered and had
-    nothing listed: that one says "nothing listed" and offers no retry, because
-    retrying would not change the answer.
-  </figcaption>
-</figure>
-
-## Explore an address
-
-Paste any Bitcoin or Dogecoin address to see its holdings across the protocols
-Core reads, with no wallet connected and nothing to sign.
-
-<figure class="shot">
-  <Image src={explorer} alt="The Explore address page with an address search field, a bulk watchlist input, and the list of protocols this view reads." widths={[420, 840, 1440]} sizes="(max-width: 60rem) 100vw, 55rem" />
-  <figcaption>The address explorer.</figcaption>
-</figure>
-
-## Portfolio before connecting
-
-Portfolio opens with what connecting gives you, and offers explore mode for
-anyone who would rather inspect a public address than connect a wallet.
-
-<figure class="shot">
-  <Image src={portfolio} alt="The Portfolio page before a wallet is connected, naming what connecting shows and offering four choices: connect, explore an address, browse markets, and home." widths={[420, 840, 1440]} sizes="(max-width: 60rem) 100vw, 55rem" />
-  <figcaption>Portfolio, disconnected.</figcaption>
-</figure>
-
-## What is not pictured here
-
-Screens that need a connected wallet are described in words rather than shown,
-because a real capture of them would contain someone's holdings and a mock
-would be an invention. The
-[Portfolio](/docs-core/portfolio/portfolio/) and
-[market task](/docs-core/markets/buy/) pages describe those interfaces
-precisely instead.
-
-## Next
-
-- [What Core is](/docs-core/start/what-core-is/)
-- [Reading the numbers](/docs-core/start/reading-the-numbers/)
-- [Design and accessibility](/docs-core/quality/design-and-accessibility/)

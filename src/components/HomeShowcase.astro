@@ -1,0 +1,237 @@
+---
+/*
+ * The docs home, in pictures: the four things people come to do, the
+ * protocols they do them with, and a key for reading any value on screen.
+ *
+ * Screens are real captures of the product in both themes, and only the one
+ * for the reader's theme is shown. Logos are the marks the product itself
+ * uses. Protocol names and the total come from the registry snapshot.
+ */
+import { Image } from 'astro:assets';
+import Shot from './Shot.astro';
+import { counts, protocols } from '../data/registry.mjs';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/home/*.webp', {
+  eager: true,
+});
+const picture = (name: string) => files[`../assets/home/${name}.webp`].default;
+
+const jobs = [
+  { shot: 'explore', title: 'Look up anything', to: '/explorer/search/' },
+  { shot: 'market', title: 'Buy and sell', to: '/markets/buy/' },
+  { shot: 'create', title: 'Create on Bitcoin', to: '/create/atomicals-studio/' },
+  { shot: 'home', title: 'Take the tour', to: '/start/product-tour/' },
+] as const;
+
+const featured = [
+  'ordinals', 'runes', 'brc20', 'bitmap', 'tap', 'alkanes',
+  'stamps', 'src20', 'names', 'mezcal', 'drc20', 'doginals',
+];
+const known = new Map(protocols.map((protocol) => [protocol.id, protocol]));
+const marks = featured.map((id) => ({
+  id,
+  label: known.get(id)?.displayName ?? id,
+}));
+
+const values = [
+  { sign: '12', tone: 'live', title: 'Counted', text: 'The number is real.' },
+  { sign: '0', tone: 'live', title: 'Counted, none', text: 'There is nothing there.' },
+  { sign: '-', tone: 'stale', title: 'Not read', text: 'Never means zero.' },
+  { sign: '!', tone: 'stale', title: 'Unavailable', text: 'Try again soon.' },
+];
+---
+
+<div class="not-content home">
+  <ul class="jobs">
+    {jobs.map(({ shot, title, to }) => (
+      <li>
+        <a href={`${base}${to}`}>
+          <Shot name={shot} alt="" sizes="(min-width: 50rem) 34rem, 92vw" />
+          <span class="title">{title}<span aria-hidden="true">→</span></span>
+        </a>
+      </li>
+    ))}
+  </ul>
+
+  <h2 id="protocols">Protocols</h2>
+  <ul class="marks">
+    {marks.map(({ id, label }) => (
+      <li>
+        <a href={`${base}/protocols/detail/${id}/`}>
+          <Image src={picture(`logo-${id}`)} alt="" width={48} height={48} />
+          <span>{label}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+  <p class="more">
+    <a href={`${base}/protocols/support-matrix/`}>See what works on all {counts.protocols}</a>
+  </p>
+
+  <h2 id="read-a-value">Read any value</h2>
+  <ul class="values">
+    {values.map(({ sign, tone, title, text }) => (
+      <li>
+        <span class={`sign ${tone}`} aria-hidden="true">{sign}</span>
+        <strong>{title}</strong>
+        <span class="text">{text}</span>
+      </li>
+    ))}
+  </ul>
+  <p class="more">
+    <a href={`${base}/start/reading-the-numbers/`}>How Core shows missing data</a>
+  </p>
+</div>
+
+<style>
+  .home ul {
+    display: grid;
+    gap: 1rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .home h2 {
+    margin: 3.5rem 0 1.25rem;
+    border-top: 0;
+    padding-top: 0;
+    font-size: var(--sl-text-h2);
+    line-height: 1.2;
+    color: var(--sl-color-white);
+  }
+  .home a {
+    color: var(--sl-color-white);
+    text-decoration: none;
+  }
+  .home a:focus-visible {
+    outline: 2px solid var(--sl-color-accent-high);
+    outline-offset: 3px;
+  }
+
+  .jobs a {
+    display: block;
+    overflow: hidden;
+    border: 1px solid var(--bu-grid-strong);
+    border-radius: 14px;
+    background: var(--bu-surface-raised);
+    transition: border-color 160ms ease, transform 160ms ease;
+  }
+  .jobs a:hover {
+    border-color: var(--sl-color-accent-high);
+    transform: translateY(-3px);
+  }
+  /* No display here: the theme classes hide the other theme's capture. */
+  .jobs :global(img) {
+    vertical-align: top;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 8 / 5;
+    object-fit: cover;
+    object-position: top;
+    border-bottom: 1px solid var(--bu-grid);
+  }
+  .jobs .title {
+    display: flex;
+    justify-content: space-between;
+    padding: 1rem 1.15rem;
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+
+  .marks {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .home .marks {
+    gap: 0.6rem;
+  }
+  .marks a {
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 1rem 0.4rem 0.8rem;
+    border: 1px solid var(--bu-grid);
+    border-radius: 12px;
+    background: var(--bu-surface);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  .marks a:hover {
+    border-color: var(--sl-color-accent-high);
+  }
+  /* The product's marks are drawn for a dark tile, so they keep one here. */
+  .marks img {
+    width: 48px;
+    height: 48px;
+    padding: 4px;
+    border-radius: 12px;
+    background: #16181b;
+  }
+
+  .values {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .values li {
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+    border: 1px solid var(--bu-grid);
+    border-radius: 12px;
+    background: var(--bu-surface);
+  }
+  .values strong {
+    color: var(--sl-color-white);
+  }
+  .sign {
+    font: 700 2.5rem/1.2 var(--bu-font-mono);
+  }
+  .sign.live {
+    color: var(--bu-signal-text);
+  }
+  .sign.stale {
+    color: var(--bu-stale-text);
+  }
+  .text {
+    font-size: 0.875rem;
+    color: var(--sl-color-gray-2);
+  }
+
+  .more {
+    margin: 0.75rem 0 0;
+  }
+  .more a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--sl-color-accent-high);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  @media (min-width: 40rem) {
+    .marks {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+    .values {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 50rem) {
+    .jobs {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .jobs a {
+      transition: none;
+    }
+    .jobs a:hover {
+      transform: none;
+    }
+  }
+</style>

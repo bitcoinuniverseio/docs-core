@@ -1,0 +1,62 @@
+---
+/*
+ * One product screen, shown in the reader's own theme. Every capture is the
+ * running product with no wallet connected.
+ */
+import { Image } from 'astro:assets';
+import searchLight from '../assets/shots/search-light.webp';
+import searchDark from '../assets/shots/search-dark.webp';
+import indexLight from '../assets/shots/index-light.webp';
+import indexDark from '../assets/shots/index-dark.webp';
+import homeLight from '../assets/shots/home-light.webp';
+import homeDark from '../assets/shots/home-dark.webp';
+import homeLightMobile from '../assets/shots/home-light-mobile.webp';
+import homeDarkMobile from '../assets/shots/home-dark-mobile.webp';
+import marketLight from '../assets/shots/market-light.webp';
+import marketDark from '../assets/shots/market-dark.webp';
+import marketLightMobile from '../assets/shots/market-light-mobile.webp';
+import marketDarkMobile from '../assets/shots/market-dark-mobile.webp';
+import createLight from '../assets/shots/create-light.webp';
+import createDark from '../assets/shots/create-dark.webp';
+import exploreLight from '../assets/shots/explore-light.webp';
+import exploreDark from '../assets/shots/explore-dark.webp';
+import portfolioLight from '../assets/shots/portfolio-light.webp';
+import portfolioDark from '../assets/shots/portfolio-dark.webp';
+import coverageLight from '../assets/shots/coverage-light.webp';
+import coverageDark from '../assets/shots/coverage-dark.webp';
+
+const shots = {
+  search: { light: searchLight, dark: searchDark },
+  index: { light: indexLight, dark: indexDark },
+  'home': { light: homeLight, dark: homeDark },
+  'home-mobile': { light: homeLightMobile, dark: homeDarkMobile },
+  'market': { light: marketLight, dark: marketDark },
+  'market-mobile': { light: marketLightMobile, dark: marketDarkMobile },
+  'create': { light: createLight, dark: createDark },
+  'explore': { light: exploreLight, dark: exploreDark },
+  'portfolio': { light: portfolioLight, dark: portfolioDark },
+  'coverage': { light: coverageLight, dark: coverageDark },
+};
+
+interface Props {
+  name: keyof typeof shots;
+  alt: string;
+  sizes?: string;
+}
+
+const { name, alt, sizes = '(max-width: 60rem) 92vw, 48rem' } = Astro.props;
+const { light, dark } = shots[name];
+const widths = light.width > 500 ? [400, 700, 1200] : [390];
+---
+
+<Image class="light:sl-hidden" src={dark} alt={alt} widths={widths} sizes={sizes} />
+<Image class="dark:sl-hidden" src={light} alt={alt} widths={widths} sizes={sizes} />
+
+<style is:global>
+  /* Page styles that set display on images must not bring back the capture for
+     the other theme. */
+  :root[data-theme='light'] img.light\:sl-hidden,
+  :root[data-theme='dark'] img.dark\:sl-hidden {
+    display: none !important;
+  }
+</style>
