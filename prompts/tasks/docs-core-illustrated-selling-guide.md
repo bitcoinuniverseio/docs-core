@@ -1,11 +1,11 @@
 # Illustrated selling guide
 
-STATUS: active
+STATUS: complete
 OWNER: core-design-worktree (claude-jobs/core/design)
-UPDATED: 2026-12-23T13:15:32Z
-DONE: Merged into develop (PR #84 at c21d0bf, after #82 and #83) and pushed to main at f487626. CI passed on #84, and the published site files are identical to that version.
-NEXT: Wait for the Pages run 51341264742, then check the live pages on desktop and phone.
-BLOCKER: The publish job is queued for a runner.
+UPDATED: 2026-12-23T13:37:33Z
+DONE: Published at f487626 (Pages run 51341264742 succeeded). The live buying, selling, Atomicals, update and Portfolio pages were checked in one phone and one desktop size: no overflow, no broken images or links, no accessibility violations, and no fixed fee percentage.
+NEXT: none
+BLOCKER: none
 REF: https://github.com/bitcoinuniverseio/docs-core/pull/83
 
 ## Paths
