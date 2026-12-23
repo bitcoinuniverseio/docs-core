@@ -1,0 +1,235 @@
+---
+/*
+ * Buying, in pictures: four steps, then the review screen with sample amounts.
+ * The drawings are decoration. The captions beside them carry the meaning.
+ */
+const rows = [
+  ['Asset and quantity', '1 inscription'],
+  ['Price', '1,000,000 sats'],
+  ['Service fee, 1.5%', '15,000 sats'],
+  ['Network fee, 6 sat/vB', '1,200 sats'],
+];
+---
+
+<div class="not-content buy">
+  <ol>
+    <li>
+      <svg viewBox="0 0 160 110" aria-hidden="true">
+        <rect class="card" x="14" y="24" width="38" height="58" rx="7" />
+        <rect class="card pick" x="61" y="16" width="42" height="68" rx="8" />
+        <rect class="card" x="112" y="24" width="38" height="58" rx="7" />
+        <circle class="soft" cx="33" cy="45" r="10" />
+        <rect class="accent" x="70" y="26" width="24" height="24" rx="5" />
+        <path class="soft" d="M131 34l11 19h-22z" />
+        <path class="line" d="M23 69h20M71 60h22M121 69h20" />
+        <rect class="accent" x="70" y="68" width="24" height="9" rx="4.5" />
+        <path class="hand" d="M88 74l17 7-7 3-3 8z" />
+      </svg>
+      <strong>Pick it</strong>
+      <span>Open a listing and choose Buy.</span>
+    </li>
+    <li>
+      <svg viewBox="0 0 160 110" aria-hidden="true">
+        <path class="card" d="M46 12h58v82l-7-6-7 6-8-6-7 6-7-6-8 6-7-6-7 6z" />
+        <path class="line" d="M56 28h20M88 28h8M56 42h16M88 42h8M56 56h22M88 56h8" />
+        <path class="line strong" d="M56 71h14M82 71h14" />
+        <circle class="lens" cx="110" cy="64" r="18" />
+        <path class="tick" d="M102 64l6 6 11-12" />
+        <path class="handle" d="M123 78l12 13" />
+      </svg>
+      <strong>Check it</strong>
+      <span>Read the total and the address.</span>
+    </li>
+    <li>
+      <svg viewBox="0 0 160 110" aria-hidden="true">
+        <path class="card" d="M34 32l66-13a6 6 0 0 1 7 6v9z" />
+        <rect class="card" x="30" y="32" width="92" height="58" rx="9" />
+        <rect class="accent" x="96" y="51" width="32" height="20" rx="10" />
+        <circle class="dot" cx="106" cy="61" r="4" />
+        <path class="sign" d="M42 72c6-16 11-16 10-4s8 6 11-3 6 8 11 5 7-3 12-1" />
+      </svg>
+      <strong>Approve it</strong>
+      <span>Your wallet signs only your part.</span>
+    </li>
+    <li>
+      <svg viewBox="0 0 160 110" aria-hidden="true">
+        <path class="card" d="M30 56h100v30a8 8 0 0 1-8 8H38a8 8 0 0 1-8-8z" />
+        <path class="line" d="M30 58h32a18 14 0 0 0 36 0h32" />
+        <rect class="accent" x="66" y="10" width="28" height="28" rx="6" />
+        <path class="tick inverse" d="M73 24l5 5 9-10" />
+        <path class="handle" d="M80 44v14M74 53l6 6 6-6" />
+      </svg>
+      <strong>Own it</strong>
+      <span>It arrives at your address.</span>
+    </li>
+  </ol>
+
+  <figure>
+    <figcaption>What to check before you approve <span>Sample amounts</span></figcaption>
+    <dl>
+      {rows.map(([label, value]) => (
+        <div><dt>{label}</dt><dd>{value}</dd></div>
+      ))}
+      <div class="total"><dt>You pay</dt><dd>1,016,200 sats</dd></div>
+      <div><dt>Arrives at</dt><dd>Your own address</dd></div>
+    </dl>
+  </figure>
+</div>
+
+<style>
+  .buy {
+    margin-block: 1.75rem;
+  }
+  ol {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+  }
+  li {
+    display: grid;
+    grid-template-columns: 8rem 1fr;
+    column-gap: 1rem;
+    align-items: center;
+    padding: 0.75rem;
+    border: 1px solid var(--bu-grid);
+    border-radius: 14px;
+    background: var(--bu-surface);
+    counter-increment: step;
+  }
+  li svg {
+    grid-row: 1 / 3;
+    width: 100%;
+    height: auto;
+  }
+  li strong {
+    align-self: end;
+    font-size: 1.1rem;
+    color: var(--sl-color-white);
+  }
+  li strong::before {
+    content: counter(step) '. ';
+  }
+  li span {
+    align-self: start;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    color: var(--sl-color-gray-2);
+  }
+
+  svg * {
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .card {
+    fill: var(--bu-surface-raised);
+    stroke: var(--bu-grid-strong);
+    stroke-width: 2;
+  }
+  .pick {
+    stroke: var(--sl-color-accent-high);
+    stroke-width: 3;
+  }
+  .soft {
+    fill: var(--bu-grid-strong);
+  }
+  .accent {
+    fill: var(--sl-color-accent-high);
+  }
+  .dot {
+    fill: var(--bu-surface-raised);
+  }
+  .hand {
+    fill: var(--sl-color-white);
+    stroke: var(--bu-surface);
+    stroke-width: 2;
+  }
+  .line,
+  .sign,
+  .tick,
+  .handle {
+    fill: none;
+    stroke: var(--bu-grid-strong);
+    stroke-width: 3;
+  }
+  .strong,
+  .sign,
+  .handle {
+    stroke: var(--sl-color-white);
+  }
+  .lens {
+    fill: var(--bu-surface);
+    stroke: var(--sl-color-white);
+    stroke-width: 3;
+  }
+  .tick {
+    stroke: var(--bu-signal-text);
+    stroke-width: 4;
+  }
+  .inverse {
+    stroke: var(--bu-surface);
+  }
+
+  figure {
+    margin: 1.5rem 0 0;
+    padding: 1.25rem;
+    border: 1px solid var(--bu-grid-strong);
+    border-radius: 14px;
+    background: var(--bu-surface-raised);
+  }
+  figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    justify-content: space-between;
+    font-weight: 700;
+    color: var(--sl-color-white);
+  }
+  figcaption span {
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: var(--sl-color-gray-2);
+  }
+  dl {
+    margin: 0.75rem 0 0;
+  }
+  dl div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 1rem;
+    padding-block: 0.55rem;
+    border-top: 1px solid var(--bu-grid);
+  }
+  dt {
+    color: var(--sl-color-gray-2);
+  }
+  dd {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+    color: var(--sl-color-white);
+  }
+  .total dt,
+  .total dd {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--sl-color-white);
+  }
+
+  @media (min-width: 72rem) {
+    ol {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    li {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    li strong,
+    li span {
+      align-self: auto;
+    }
+  }
+</style>
