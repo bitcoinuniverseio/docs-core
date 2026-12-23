@@ -8,6 +8,7 @@
  * uses. Protocol names and the total come from the registry snapshot.
  */
 import { Image } from 'astro:assets';
+import Shot from './Shot.astro';
 import { counts, protocols } from '../data/registry.mjs';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -21,7 +22,7 @@ const jobs = [
   { shot: 'market', title: 'Buy and sell', to: '/markets/buy/' },
   { shot: 'create', title: 'Create on Bitcoin', to: '/create/atomicals-studio/' },
   { shot: 'home', title: 'Take the tour', to: '/start/product-tour/' },
-];
+] as const;
 
 const featured = [
   'ordinals', 'runes', 'brc20', 'bitmap', 'tap', 'alkanes',
@@ -46,8 +47,7 @@ const values = [
     {jobs.map(({ shot, title, to }) => (
       <li>
         <a href={`${base}${to}`}>
-          <Image class="light:sl-hidden" src={picture(`${shot}-dark`)} alt="" widths={[400, 700, 1200]} sizes="(min-width: 50rem) 34rem, 92vw" />
-          <Image class="dark:sl-hidden" src={picture(`${shot}-light`)} alt="" widths={[400, 700, 1200]} sizes="(min-width: 50rem) 34rem, 92vw" />
+          <Shot name={shot} alt="" sizes="(min-width: 50rem) 34rem, 92vw" />
           <span class="title">{title}<span aria-hidden="true">→</span></span>
         </a>
       </li>
@@ -122,7 +122,7 @@ const values = [
     transform: translateY(-3px);
   }
   /* No display here: the theme classes hide the other theme's capture. */
-  .jobs img {
+  .jobs :global(img) {
     vertical-align: top;
     width: 100%;
     height: auto;
