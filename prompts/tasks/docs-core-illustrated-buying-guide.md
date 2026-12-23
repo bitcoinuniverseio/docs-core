@@ -2,10 +2,10 @@
 
 STATUS: active
 OWNER: core-design-worktree (claude-jobs/core/design)
-UPDATED: 2026-12-23T04:06:23Z
-DONE: The PR is open into develop. Checks, build, axe and links passed locally.
-NEXT: Read CI, merge into develop, then check the published page.
-BLOCKER: CI is queued.
+UPDATED: 2026-12-23T05:56:30Z
+DONE: PR #82 passed CI, including the full accessibility audit, and is merged into develop at af28815fc.
+NEXT: Publish by merging develop into main, then check the live page.
+BLOCKER: Merging to main publishes the site. The coordinator decides when, because project policy says not to deploy only for documentation.
 REF: https://github.com/bitcoinuniverseio/docs-core/pull/82
 
 ## Requirements
