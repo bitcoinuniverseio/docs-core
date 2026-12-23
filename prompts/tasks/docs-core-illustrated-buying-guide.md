@@ -2,11 +2,11 @@
 
 STATUS: active
 OWNER: core-design-worktree (claude-jobs/core/design)
-UPDATED: 2026-12-23T04:03:02Z
-DONE: Read the live guide: 885 words, tables and no pictures.
-NEXT: Show the purchase in four pictures and a labelled sample review, keep every safety fact, then open a PR into develop.
-BLOCKER: none
-REF: https://github.com/bitcoinuniverseio/docs-core/pull/81 is separate and shares no paths.
+UPDATED: 2026-12-23T04:06:23Z
+DONE: The PR is open into develop. Checks, build, axe and links passed locally.
+NEXT: Read CI, merge into develop, then check the published page.
+BLOCKER: CI is queued.
+REF: https://github.com/bitcoinuniverseio/docs-core/pull/82
 
 ## Requirements
 
