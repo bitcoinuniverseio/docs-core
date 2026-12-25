@@ -42,8 +42,8 @@ Core applies the same calculation across supported settlement paths:
 > **1.5% of the gross sale price, charged independently to the buyer and to the
 > seller.**
 
-Amounts are calculated in integer satoshis with deterministic half-up rounding
-and are displayed for review before signing. There is no protocol-specific
+The buyer sees it inside **Total**, the seller sees **You get** after it. Amounts
+are whole satoshis, and half a satoshi rounds up. There is no protocol-specific
 minimum, though Bitcoin outputs must still satisfy the network and script dust
 rules needed to construct a valid settlement.
 
