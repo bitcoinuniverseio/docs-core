@@ -22,6 +22,10 @@ Four pages answer most questions:
 | A broken link or a rendering problem | [Open an issue](https://github.com/bitcoinuniverseio/docs-core/issues) |
 | A suspected security issue | [SECURITY.md](SECURITY.md). Do not open a public issue |
 | Other Bitcoin Universe products | <https://docs.bitcoinuniverse.io> |
+| Official product directory | <https://bitcoinuniverse.io/links/> |
+| Community Discord | <https://discord.gg/Tza3V9aNBx> |
+| Telegram community | <https://t.me/bitcoinunified> |
+| Official X updates | <https://x.com/bitcoinunified> |
 
 ## What to include
 
