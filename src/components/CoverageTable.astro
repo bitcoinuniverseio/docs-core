@@ -1,69 +1,46 @@
 ---
 /*
- * The protocols the registry knows about that have no marketplace policy
- * at all. They are the easiest thing on this site to get wrong, because their
- * absence from the support matrix could be read as an oversight rather than
- * as the answer.
+ * The protocols that you can look at and not trade. Each card says what you
+ * can do and in which app, from the registry's own action lists.
  */
+import { Image } from 'astro:assets';
 import { readOnlySurfaceProtocols } from '../data/registry.mjs';
+import { initials, logo, plate } from '../data/logos';
+
+const CHAINS: Record<string, string> = { bitcoin: 'Bitcoin', fractal: 'Fractal', zcash: 'Zcash', dogecoin: 'Dogecoin', bsc: 'BNB Smart Chain' };
+const has = (p, app: string, ...actions: string[]) => actions.some((a) => p.surfaces[app]?.actions.includes(a));
+const cards = readOnlySurfaceProtocols.map((p) => ({
+  id: p.id,
+  name: p.displayName,
+  chain: CHAINS[p.chain] ?? p.chain,
+  can: [
+    has(p, 'main', 'view', 'read') && ['Look', 'https://www.bitcoinuniverse.io/coverage', 'in Core'],
+    has(p, 'wallet', 'send') ? ['Send', 'https://wallet.bitcoinuniverse.io', 'with Wallet'] : has(p, 'wallet', 'receive') && ['Receive', 'https://wallet.bitcoinuniverse.io', 'with Wallet'],
+    has(p, 'inscribe', 'mint', 'deploy', 'inscribe') && ['Create', 'https://inscribe.bitcoinuniverse.io', 'in Inscribe'],
+  ].filter(Boolean) as [string, string, string][],
+}));
 ---
 
-<div class="table-scroll" tabindex="0" role="region" aria-label="Protocols with no marketplace policy, scrollable table">
-  <table>
-    <thead>
-      <tr>
-        <th scope="col">Protocol</th>
-        <th scope="col">Chain</th>
-        <th scope="col">In Core</th>
-        <th scope="col">In sibling surfaces</th>
-      </tr>
-    </thead>
-    <tbody>
-      {readOnlySurfaceProtocols.map((p) => {
-        const main = p.surfaces.main?.actions ?? [];
-        const others = Object.entries(p.surfaces)
-          .filter(([k, s]) => k !== 'main' && s.actions.length > 0)
-          .map(([, s]) => `${s.label}: ${s.actions.join(', ')}`);
-        return (
-          <tr>
-            <th scope="row">
-              {p.displayName}
-              <code class="pid">{p.id}</code>
-            </th>
-            <td class="mono">{p.chain}</td>
-            <td>{main.length ? main.map((a) => <code>{a}</code>) : 'Nothing recorded.'}</td>
-            <td>{others.length ? others.join(' · ') : 'None.'}</td>
-          </tr>
-        );
-      })}
-    </tbody>
-  </table>
-</div>
+<ul class="not-content cards">
+  {cards.map((p) => (
+    <li>
+      {logo(p.id) ? <Image src={logo(p.id)} alt="" width={64} height={64} data-plate={plate(p.id)} /> : <span class="mark" aria-hidden="true">{initials(p.name)}</span>}
+      <div><b>{p.name}</b><span>{p.chain}</span></div>
+      <p>{p.can.map(([word, href, app]) => <a href={href} aria-label={`${word} ${p.name} ${app}`}><b>{word}</b> {app}</a>)}</p>
+    </li>
+  ))}
+</ul>
 
 <style>
-  table {
-    font-size: 0.8rem;
-  }
-
-  .pid {
-    display: block;
-    font-family: var(--bu-font-mono);
-    font-size: 0.66rem;
-    color: var(--bu-muted);
-    background: none;
-    border: 0;
-    padding: 0;
-    font-weight: 400;
-  }
-
-  .mono {
-    font-family: var(--bu-font-mono);
-    font-size: 0.74rem;
-    color: var(--bu-muted);
-  }
-
-  td code {
-    margin-right: 0.25rem;
-    font-size: 0.72rem;
-  }
+  .cards { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); list-style: none; margin: 1.5rem 0; padding: 0; }
+  li { align-content: start; align-items: center; background: var(--bu-surface-raised); border: 1px solid var(--bu-grid); border-radius: 16px; display: grid; gap: 1rem; grid-template-columns: 64px 1fr; margin: 0; padding: 1.25rem; }
+  img, .mark { border-radius: 14px; height: 64px; object-fit: contain; width: 64px; }
+  img[data-plate='dark'] { background: #101418; padding: 6px; }
+  img[data-plate='light'] { background: #fff; padding: 5px; }
+  .mark { align-items: center; background: var(--bu-grid); color: var(--sl-color-white); display: flex; font-weight: 700; justify-content: center; }
+  div b { color: var(--sl-color-white); display: block; font-size: 1.25rem; line-height: 1.25; }
+  div span { color: var(--bu-muted); }
+  p { display: flex; flex-wrap: wrap; gap: 0.5rem; grid-column: 1 / -1; margin: 0; }
+  a { align-items: center; border: 1px solid var(--bu-grid); border-radius: 999px; color: var(--sl-color-white); display: inline-flex; gap: 0.3rem; min-height: 44px; padding: 0 1rem; text-decoration: none; }
+  a:hover { border-color: var(--bu-signal); }
 </style>
