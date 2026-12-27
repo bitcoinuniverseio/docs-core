@@ -1,32 +1,32 @@
 ---
-title: Assisted actions
-description: Preview of goal-based reads, progress and safe recovery in Core.
+title: Let Core help you
+description: >-
+  Say what you want. Core looks it up and takes you to the right page.
 sidebar:
   order: 8
 ---
 
-This feature is in development. Availability depends on the running Core build
-and the selected agent's permissions.
+import Provenance from '../../../components/Provenance.astro';
 
-Open **Assist** from Portfolio, Explorer, Market or pending activity. Review the
-address and network, describe a goal, then choose **Prepare**. The review shows what
-the app can actually do before you start it.
+Press **Assist** in the Portfolio, in the Explorer or in OneMarket, and say what you want.
 
-Supported reads include Bitcoin balances, market listings, pending operations
-and transaction progress. You can also watch for a fee recommendation at or below
-a selected sat/vB target. This sends a notification; it never submits a trade.
-A balance result covers Bitcoin only; it does not
-establish token or inscription holdings. Missing sources remain unavailable.
+| You can ask | You get |
+| --- | --- |
+| How much bitcoin is at this address? | The balance |
+| What is for sale within my budget? | A list of offers |
+| Did my payment arrive? | How far it is, and a message when it is done |
+| Tell me when the fee is low | A message when it is at or below your number |
 
-Tasks retain progress on the server. You can pause, resume or cancel future
-work. Watching a transaction stops after confirmation or a limited monitoring
-period. Confirmation is distinct from settlement and indexing.
+For everything else, it takes you to the right form.
 
-If inference is unavailable, supported deterministic reads remain available.
-Other goals direct you to the relevant form. Listing, purchase and inscription
-forms still require their existing review and wallet authorization. A plan does
-not sign or broadcast a transaction.
+**It never signs, pays or sells for you.** Every trade still needs your yes in your wallet.
 
-Files stay in the local capture flow unless a supported form explicitly accepts
-them. Opening Inscribe is a handoff, not a completed inscription. Keep the
-receipt from the application that submits the operation.
+You can pause or stop a task at any time. Core only shows Assist where it is switched on.
+
+<Provenance
+  repo="bitcoinuniverseio/core (private)"
+  source="frontend/src/components/products/AssistAction.js"
+  chain="bitcoin"
+  network="mainnet"
+  verified="2026-12-27"
+/>

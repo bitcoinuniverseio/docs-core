@@ -92,6 +92,8 @@ export default defineConfig({
             { label: 'Safety in sixty seconds', slug: 'start/safety' },
             { label: 'Reading the numbers', slug: 'start/reading-the-numbers' },
             { label: 'Product tour', slug: 'start/product-tour' },
+            { label: 'Let Core help you', slug: 'start/assisted-actions' },
+            { label: 'More tools', slug: 'start/protocol-workspaces' },
           ],
         },
         {
@@ -147,7 +149,7 @@ export default defineConfig({
             { label: 'Ordex', slug: 'markets/ordex' },
             { label: 'Atomicals', slug: 'markets/atomicals' },
             { label: 'Marketplace v1 gates', slug: 'markets/marketplace-v1' },
-            { label: 'Collection media', slug: 'markets/collection-media' },
+            { label: 'Pictures and files', slug: 'markets/collection-media' },
           ],
         },
         {
@@ -157,7 +159,7 @@ export default defineConfig({
             { label: 'Indexer freshness', slug: 'data/indexer-freshness' },
             { label: 'Bitcoin and Dogecoin data', slug: 'data/chain-data' },
             { label: 'The public reader boundary', slug: 'data/reader-boundary' },
-            { label: 'Fiat prices', slug: 'data/fiat-prices' },
+            { label: 'Prices in dollars', slug: 'data/fiat-prices' },
           ],
         },
         {
@@ -166,8 +168,8 @@ export default defineConfig({
             { label: 'Connect a wallet', slug: 'wallets/connecting' },
             { label: 'Transaction safety', slug: 'wallets/transaction-safety' },
             { label: 'Before your first trade', slug: 'wallets/market-safety' },
-            { label: 'Private chat verification', slug: 'wallets/chat-verification' },
-            { label: 'Universe Web and Shielded Wallet', slug: 'wallets/universe-web-and-shielded' },
+            { label: 'Sign in to private chat', slug: 'wallets/chat-verification' },
+            { label: 'Universe Web Wallet', slug: 'wallets/universe-web-and-shielded' },
           ],
         },
         {
