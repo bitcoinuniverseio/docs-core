@@ -1,46 +1,53 @@
 ---
-title: Market and reader states
+title: What a message means
 description: >-
-  Every state a Core market or panel can be in, what each one licences you to
-  conclude, whether retrying helps, and what to do next.
+  A market is empty, a number is a dash, a button does nothing. What it means
+  and what to do.
 sidebar:
   order: 2
 ---
 
 import Provenance from '../../../components/Provenance.astro';
 
+**Did you just sign or pay?** Do not do it again. Look in your wallet first, then in
+[Activity](/docs-core/portfolio/activity/).
+
+## Lists and numbers
+
+| You see | It means | Do this |
+| --- | --- | --- |
+| **Nothing listed** | Nobody is selling right now. | Look again later, or make an offer where the market has them. |
+| **Market unavailable** | We could not read the market. It is not empty. | Wait a minute, then **Try again**. |
+| Only a part of the list | The rest did not load. | Reload before you compare prices. |
+| A dash in place of a number | We do not know it. It is not zero. | Reload. Do not compare by that column. |
+| Everything keeps loading | Our service does not answer. | Come back in a few minutes. Your assets are not affected. |
+
+## Buttons
+
+| You see | It means | Do this |
+| --- | --- | --- |
+| **View only** | You can look at it here, not trade it. | [See what you can trade](/docs-core/protocols/support-matrix/) |
+| A button that is off, with a reason | One check did not pass. | Do what the reason says, then reload. |
+| **Earlier request outcome unknown** | Your last request may have worked. | Press **Check what happened**. It never runs twice. [How it works](/docs-core/markets/atomicals/#when-a-request-times-out) |
+
+## Before you sign after an error
+
+1. Reload the page.
+2. Check that your wallet shows the right account.
+3. Read what you send and what you get, in your wallet.
+
+## Still stuck?
+
+[Tell us](https://github.com/bitcoinuniverseio/docs-core/issues) the page, the time and the message you see. Never send
+your 12 words or a private key.
+
 <Provenance
   repo="bitcoinuniverseio/core (private)"
-  source="frontend market state components, Ordex authority"
+  source="frontend market state components"
   chain="bitcoin, dogecoin"
   network="mainnet"
-  verified="2026-09-01"
+  verified="2026-12-27"
 />
-
-## Every state, in one table
-
-| State | Conclude | Retry? | Next |
-| --- | --- | --- | --- |
-| **Loading** | Nothing yet. A placeholder never contains a figure | Wait | |
-| **Nothing listed** | The reader answered. The market is genuinely empty | No, it will say the same thing | |
-| **Market unavailable** | Nothing. The count is unknown and is never shown as zero | Yes | Check [`/indexer-health`](/docs-core/api/health/) for that protocol |
-| **Partial book** | What you see is real and incomplete | Yes, for the rest | A missing row is not evidence of absence |
-| **Degraded** (Ordex) | Ordex is running; a Bitcoin Core or ordinals reader is unavailable. Existing orders stay listed, new listings cannot be verified | Yes, later | Do not treat an unverifiable new listing as verified |
-| **Switched off by an operator** (Ordex) | Deliberately paused. The market and desk stay in place and say so | No | Nothing you press creates a transaction |
-| **Retired** | Listings and history stay viewable. Buying and listing are permanently closed | No | OP-20 and OP Names today |
-| **A dash in a cell** | That figure was not read. Not a zero | Refresh | Do not rank by a column of dashes |
-| **A column that is absent** | The source cannot answer that question at all | No | Not the same as a column of zeroes |
-| **A disabled control with a reason** | The protocol supports the action; a live gate disagrees | Yes, refreshing rechecks that exact route | An earlier ready result is never reused |
-| **No control at all** | The protocol does not support the action | No | The [support matrix](/docs-core/protocols/support-matrix/) gives the reason |
-| **Earlier request outcome unknown** | A request timed out and may have applied. Other actions on that asset are locked | No. Select **Check what happened** instead | Checking asks the market under the original request key, so the action never applies twice. See [Atomicals](/docs-core/markets/atomicals/#when-a-request-times-out) |
-
-## The distinction that matters most
-
-**Unavailable is a fact about the read. Empty is a fact about the market.**
-
-If a market says its reader is unavailable, do not assume that no tokens,
-listings, or activity exist. Retry later, or use the protocol's independent
-explorer. Do not create or repeat a transaction from stale market data.
 
 {/*
 IMPLEMENTATION-HANDOFF [ARC20-WP05] annotation ARC20-D03
@@ -63,90 +70,3 @@ Rollback: restore the preceding verified documentation with its product
 release; never publish Testnet4 acceptance as mainnet readiness.
 END IMPLEMENTATION-HANDOFF ARC20-D03
 */}
-
-## When several sections keep loading
-
-The page can open while its data service is unavailable. If markets, the
-index, and fee estimates all keep loading, an empty panel does not establish
-that your assets or the protocol's records are missing.
-
-| What you see | What to do |
-| --- | --- |
-| An error with **Retry** | Retry the read once. A failed request cannot establish a zero balance or an empty index |
-| An answered search with no matches | Clear the search and filters, then check the protocol you selected |
-| Several sections fail together | Check [indexer freshness](/docs-core/data/indexer-freshness/) and return when the data service answers |
-| Market listings appear but the token index fails | Treat the catalogue as unavailable. Listings alone do not contain every token |
-
-If the problem continues, [report it](https://github.com/bitcoinuniverseio/docs-core/issues)
-with the page address, selected protocol, time, and visible error message.
-Keep wallet secrets and private account details out of the report.
-
-## Prepared Bitmap and DMT recovery
-
-The prepared Bitmap reader includes indexed first claims without market
-listings. A claim identifies the inscription; current ownership and trading
-need their own checks. If the index changes during pagination, **Retry**
-starts a fresh page while the older rows remain visibly marked as stale.
-
-DMT collection and item reads use source page cursors. Missing holder data,
-global counts and global sorting remain unavailable instead of displaying
-zero values. Collection media availability does not establish holder or
-trading readiness.
-
-These reader changes still require source qualification and accepted public
-release. This documentation does not claim that production is fully restored.
-
-## Diagnosing an unavailable market
-
-The ARC-20 repair candidate prepared on 9 October 2026 distinguishes a readable
-balance summary from current lot inventory. An unavailable lot reader means
-inventory is unknown. A missing count, confirmed empty result and retained
-earlier rows are separate states. Earlier rows stay inactive until a fresh
-read succeeds; lot and seller-book retries are independent.
-
-The candidate API retains HTTP 503 for unavailable dependencies and provides
-safe reason, operation, retryability and correlation fields. Configuration,
-administrative liveness and an advancing restored database are separate from
-fresh protocol readiness. This candidate has not passed funded wallet flows
-or been released. Private Signet challenge, rules, interpreter and isolated
-database attestation and the existing publisher gates remain outstanding.
-
-```bash
-curl -s https://api.bitcoinuniverse.io/indexer-health \
-  | jq '.data[] | select(.protocolId=="<protocol>")
-        | {indexerIdentity, tip, nodeTip, lag, lastSuccess,
-           status, reasonCode, reasons,
-           stale: .freshness.stale, disagreeing: .freshness.disagreeing}'
-```
-
-| What you find | What it means |
-| --- | --- |
-| `lastSuccess: null` | This index has never been read successfully in the current process. `tip: 0` beside it is unread, not height zero |
-| `freshness.stale: true` | The observation is older than the freshness limit. It may resolve on the next refresh |
-| `freshness.disagreeing: true` | Two authorities disagree. This will not resolve on a refresh |
-| `capabilities: []` with a long `declaredCapabilities` | The protocol declares actions this authority cannot currently execute. Gate 1 passed, gate 3 did not |
-| `reasonCode` | The dominant reason, as a stable code |
-
-## What you should never see
-
-A status code or a raw response payload on a market page. A failed read is
-reported in plain language. If you see either,
-[report it](https://github.com/bitcoinuniverseio/docs-core/issues): that is a
-defect.
-
-## The rule for acting
-
-Before signing anything after an error:
-
-1. Refresh market state.
-2. Confirm the state is now **ready**, not **degraded** or **partial**.
-3. Confirm the wallet network and account.
-4. Read the wallet's own inputs and outputs.
-
-Never repeat a transaction from stale data.
-
-## Next
-
-- [Reading the numbers](/docs-core/start/reading-the-numbers/)
-- [Indexer freshness](/docs-core/data/indexer-freshness/)
-- [Market safety](/docs-core/wallets/market-safety/)
