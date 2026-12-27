@@ -97,10 +97,10 @@ export const ACTION_LABELS = {
  */
 export const AVAILABILITY = {
   enabled: {
-    label: 'Enabled',
-    tone: 'live',
+    label: 'Supported',
+    tone: 'built',
     meaning:
-      'Switched on in the shipped build. The actions marked supported below are the ones Core can execute.',
+      'Core is built to do the actions marked Yes below. That does not say whether they are open right now.',
   },
   'feature-gated': {
     label: 'Feature-gated',

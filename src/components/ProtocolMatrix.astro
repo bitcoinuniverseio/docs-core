@@ -26,17 +26,16 @@ const rows = marketplaceProtocols.map((p) => ({
 <div class="table-scroll matrix-scroll" tabindex="0" role="region" aria-label="Marketplace protocol support matrix, scrollable table">
   <table class="matrix">
     <caption class="sr-only">
-      Every marketplace protocol in the Core registry, its chain, its
-      availability, and whether each of the thirteen marketplace actions is
-      supported. Yes means Core can execute the action for that protocol. No
-      means it cannot; the protocol's own page gives the registry's stated
-      reason.
+      Every marketplace protocol in the Core registry, its chain, and whether
+      each of the thirteen marketplace actions is supported. Yes means that
+      Core is built to do it, not that it is open right now. No means that it
+      is not; the protocol's own page gives the reason.
     </caption>
     <thead>
       <tr>
         <th scope="col" class="col-protocol">Protocol</th>
         <th scope="col">Chain</th>
-        <th scope="col">Availability</th>
+        <th scope="col">Support</th>
         {ACTIONS.map((a) => (
           <th scope="col" class="col-action"><span>{ACTION_LABELS[a]}</span></th>
         ))}
@@ -55,7 +54,7 @@ const rows = marketplaceProtocols.map((p) => ({
             </th>
             <td class="mono">{protocol.chain}</td>
             <td>
-              <span class={`chip chip-${availability.tone === 'live' ? 'live' : 'stale'}`}>
+              <span class={`chip chip-${availability.tone}`}>
                 {availability.label}
               </span>
               {protocol.marketplace.featureGate && (

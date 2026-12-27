@@ -26,6 +26,17 @@ curl -s https://api.bitcoinuniverse.io/health | jq '{marketplaceProfile, trading
 The profile says what may open. **Only `mutationTraffic.ready` says that it is open.** When it is `false`,
 `mutationTraffic.reasons` lists why.
 
+## Is one action open?
+
+Ask for one protocol and one action. Selling is called `list`.
+
+```bash
+curl -s "https://api.bitcoinuniverse.io/api/marketplace/v1/protocols/ordinals/readiness/buy?network=bitcoin%3Amainnet" \
+  | jq '.data | {protocol, action, ready, reasonCodes}'
+```
+
+That Core supports an action does not make it ready. `ready` is the answer for this moment.
+
 ## What must be true first
 
 Every protocol index in the group must report fresh data that agrees with Bitcoin, **three times in a row**. One late or
@@ -59,7 +70,7 @@ A trade is done when its payment is in a block **and** the index sees the item a
 
 ## Next
 
-- [What you can trade](/docs-core/protocols/support-matrix/)
+- [What Core supports](/docs-core/protocols/support-matrix/)
 - [Health and readiness](/docs-core/api/health/)
 
 <Provenance

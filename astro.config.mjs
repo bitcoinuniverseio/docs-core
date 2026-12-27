@@ -97,7 +97,7 @@ export default defineConfig({
         {
           label: 'Buy and sell',
           items: [
-            { label: 'What you can trade', slug: 'protocols/support-matrix' },
+            { label: 'What Core supports', slug: 'protocols/support-matrix' },
             { label: 'Before your first trade', slug: 'wallets/market-safety' },
             { label: 'How a market works', slug: 'markets/how-markets-work' },
             { label: 'Browsing a market', slug: 'markets/browsing' },

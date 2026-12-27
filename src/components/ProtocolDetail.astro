@@ -1,7 +1,8 @@
 ---
 /*
  * Everything the registry records about one marketplace protocol, on one
- * page: what it is, whether it can be traded, which actions work, the stated
+ * page: what it is, which actions Core is built to do, how to ask whether one
+ * is open right now (the registry cannot know that), the stated
  * reason for every action that does not, which index is the source of truth,
  * and the freshness, confirmation, and reorg policy that applies to it.
  *
@@ -32,13 +33,17 @@ for (const [action, reason] of unsupported) {
 }
 
 const canTrade = supported.has('buy') || supported.has('list');
+// The live question, for the chains that the readiness route answers for.
+const question = supported.has('buy') ? 'buy' : 'list';
+const network = ['bitcoin', 'dogecoin'].includes(p.chain) ? `${p.chain}%3Amainnet` : null;
+const ask = `curl -s "https://api.bitcoinuniverse.io/api/marketplace/v1/protocols/${p.id}/readiness/${question}?network=${network}"`;
 ---
 
 <div class="readout">
   <div>
-    <span class="readout-label">Availability</span>
+    <span class="readout-label">Support</span>
     <span class="readout-value">
-      <span class={`chip chip-${availability.tone === 'live' ? 'live' : 'stale'}`}>{availability.label}</span>
+      <span class={`chip chip-${availability.tone}`}>{availability.label}</span>
     </span>
     <span class="readout-note">{availability.meaning}</span>
   </div>
@@ -52,8 +57,8 @@ const canTrade = supported.has('buy') || supported.has('list');
     <span class="readout-value">{supported.size} / {ACTIONS.length}</span>
     <span class="readout-note">
       {canTrade
-        ? 'Trading actions are declared supported for this protocol.'
-        : 'No trading action is declared supported for this protocol.'}
+        ? 'Core is built to trade this protocol.'
+        : 'Core is not built to trade this protocol.'}
     </span>
   </div>
   <div>
@@ -62,10 +67,27 @@ const canTrade = supported.has('buy') || supported.has('list');
     <span class="readout-note">
       {m.featureGate
         ? 'Every action below stays closed until an operator enables this gate.'
-        : 'No gate stands between the shipped build and the actions below.'}
+        : 'This protocol has no switch of its own. Other checks can still keep an action closed.'}
     </span>
   </div>
 </div>
+
+{canTrade && (
+  <>
+    <h2 id="right-now">Is it open right now?</h2>
+    <p>
+      This page cannot tell you. It shows what Core is built to do. Look at the button in Core: if it is off, the reason is
+      below it. Nothing is signed or paid before you confirm in your wallet.
+    </p>
+    {network && (
+      <details>
+        <summary>Ask it as a developer</summary>
+        <pre tabindex="0"><code>{ask}</code></pre>
+        <p><code>ready: false</code> means closed at this moment. <code>reasonCodes</code> says why.</p>
+      </details>
+    )}
+  </>
+)}
 
 <h2 id="execution-model">Execution model</h2>
 
@@ -76,7 +98,7 @@ const canTrade = supported.has('buy') || supported.has('list');
   <dl class="kv">
     <dt>Execution mode</dt><dd><code>{m.mode}</code></dd>
     <dt>Owning surface</dt><dd><code>{m.owner}</code></dd>
-    <dt>Availability</dt><dd><code>{m.availability}</code></dd>
+    <dt>Registry status</dt><dd><code>{m.availability}</code></dd>
     <dt>Feature gate</dt><dd><code>{m.featureGate ?? 'null'}</code></dd>
     <dt>Aliases accepted</dt>
     <dd>{p.aliases.length ? p.aliases.map((a) => <code>{a}</code>) : <span>none</span>}</dd>
