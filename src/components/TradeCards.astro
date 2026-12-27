@@ -15,6 +15,9 @@ const LOGO: Record<string, string> = {
   op_inscriptions: 'op-return', op_drop: 'op-drop', rare_sats: 'ordinals', ordex: 'ordinals',
 };
 const logo = (id: string) => files[`../assets/home/logo-${LOGO[id] ?? id}.webp`]?.default;
+// White marks need a dark plate, black marks a light one, in both themes.
+const DARK = ['ordinals', 'tap'];
+const plate = (id: string) => (DARK.includes(LOGO[id] ?? id) ? 'dark' : ['stamps'].includes(id) ? 'light' : undefined);
 const verbs = (protocol: (typeof marketplaceProtocols)[number]) => {
   const can = supportedActions(protocol);
   return [can.has('buy') && 'Buy', can.has('list') && 'Sell', can.has('make-offer') && 'Offers'].filter(Boolean).join(' · ');
@@ -37,7 +40,7 @@ const GROUPS = [
           <li>
             <a href={`${base}/protocols/detail/${slugFor(protocol.id)}/`}>
               {image
-                ? <Image src={image} alt="" width={48} height={48} />
+                ? <Image src={image} alt="" width={48} height={48} data-plate={plate(protocol.id)} />
                 : <span class="initials" aria-hidden="true">{protocol.displayName.replace(/[^A-Za-z0-9]/g, '').slice(0, 2).toUpperCase()}</span>}
               <span class="name">{protocol.displayName}</span>
               {index === 0 && <span class="verbs">{verbs(protocol)}</span>}
@@ -75,6 +78,9 @@ const GROUPS = [
   }
   a:hover { border-color: var(--bu-signal); }
   img, .initials { grid-row: 1 / span 2; width: 48px; height: 48px; border-radius: 12px; }
+  img { object-fit: contain; }
+  img[data-plate='dark'] { padding: 5px; background: #101418; }
+  img[data-plate='light'] { padding: 3px; background: #fff; }
   .initials {
     display: grid;
     place-items: center;
