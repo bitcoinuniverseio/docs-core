@@ -140,6 +140,7 @@ body {
  * scrollers, and axe correctly reported the inner one as a scrollable region
  * with no keyboard access. The wrapper is the scroller; the table is not. */
 .sl-markdown-content table:not(:where(.not-content *)) {
+  display: table;
   overflow: visible;
 }
 /* The centrepiece. Sticky header, hairline grid, zebra-free (density does
@@ -148,8 +149,8 @@ body {
 .sl-markdown-content table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.875rem;
-  line-height: 1.45;
+  font-size: 1rem;
+  line-height: 1.5;
   margin-block: 1rem;
 }
 
@@ -161,19 +162,25 @@ body {
   border-bottom: 2px solid var(--bu-grid-strong);
   text-align: left;
   vertical-align: bottom;
-  font-size: 0.7rem;
+  font-size: 0.875rem;
   font-weight: 600;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
   color: var(--bu-muted);
-  padding: var(--bu-row-pad-y) var(--bu-row-pad-x);
-  white-space: nowrap;
+  padding: 0.625rem 0.75rem;
 }
 
 .sl-markdown-content tbody td {
   border-bottom: 1px solid var(--bu-grid);
-  padding: var(--bu-row-pad-y) var(--bu-row-pad-x);
+  padding: 0.625rem 0.75rem;
   vertical-align: top;
+}
+
+.sl-markdown-content tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* The full protocol tables keep their dense rows: they compare 29 lines. */
+.sl-markdown-content details table {
+  font-size: 0.875rem;
 }
 
 .sl-markdown-content tbody tr:hover td {
@@ -320,41 +327,47 @@ body {
 }
 
 /* ------------------------------------------------- provenance strip */
-/* Sits under the H1 of every material page and says where the page's facts
- * were read from, and when they were last checked against the product. */
-.provenance {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.15rem 1.1rem;
+/* When a page was last checked. The source opens on demand. */
+.sl-markdown-content .provenance {
+  margin-block: 2rem 0;
+  padding: 0;
+  border: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--bu-muted);
+}
+
+.sl-markdown-content .provenance summary {
+  display: inline-block;
+  min-height: 44px;
+  margin: 0;
+  padding: 0.7rem 0;
+  border: 0;
+  cursor: pointer;
+  font-weight: 400;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--bu-grid-strong);
+  text-underline-offset: 0.25em;
+}
+
+.provenance dl {
+  margin: 0;
+  padding: 0.75rem 1rem;
   border: 1px solid var(--bu-grid);
-  border-left: 3px solid var(--bu-signal);
   border-radius: var(--bu-radius);
   background: var(--bu-surface);
-  padding: 0.6rem 0.8rem;
-  margin-block: 0 1.75rem;
-  font-size: 0.75rem;
-  line-height: 1.5;
 }
 
-.provenance > div {
-  display: flex;
-  gap: 0.35rem;
-  min-width: 0;
+.provenance dl > div {
+  display: grid;
+  grid-template-columns: 5rem 1fr;
+  gap: 0.5rem;
+  padding-block: 0.15rem;
 }
 
-.provenance b {
-  font-family: var(--bu-font-mono);
-  font-size: 0.65rem;
-  font-weight: 600;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  color: var(--bu-muted);
-  align-self: center;
-}
-
-.provenance span,
-.provenance a {
-  font-family: var(--bu-font-mono);
+.provenance dd {
+  margin: 0;
   overflow-wrap: anywhere;
 }
 
@@ -455,7 +468,7 @@ figure.shot figcaption {
   }
 
   .sl-markdown-content table {
-    font-size: 0.82rem;
+    font-size: 0.9375rem;
   }
 
   .readout dd,

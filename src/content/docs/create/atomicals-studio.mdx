@@ -1,131 +1,68 @@
 ---
 title: Atomicals Studio
 description: >-
-  Creating and moving Atomicals on bitcoinuniverse.io: the seven tool families,
-  the address of every tool, which wallet signs each one, and how a commit and
-  reveal run.
+  Make a token, an NFT, a Realm or a collection with Atomicals. Pick one and start.
 sidebar:
   order: 1
 ---
 
 import Provenance from '../../../components/Provenance.astro';
 
-<Provenance
-  repo="bitcoinuniverseio/core (private)"
-  source="frontend/src/pages/AtomicalsStudio/, frontend/src/services/atomicals-studio/"
-  chain="bitcoin"
-  network="mainnet"
-  verified="2026-09-23"
-/>
+## What do you want to make?
 
-Atomicals Studio is where you create and move Atomicals, on the main
-application at
-[`bitcoinuniverse.io/atomicals/create`](https://bitcoinuniverse.io/atomicals/create).
-It runs on that site: your browser does not leave it, and nothing is signed
-anywhere except in your own wallet.
-
-## What you can do
-
-Every tool has its own address, `/atomicals/create/<family>/<action>`, so a
-tool can be bookmarked, linked, and reopened.
-
-| Family | Actions | Address |
-| --- | --- | --- |
-| ARC-20 | Deploy, Mint, Transfer, Fixed supply | `/atomicals/create/arc20/deploy`, `mint`, `transfer`, `issue` |
-| NFT | Mint, Transfer | `/atomicals/create/nft/mint`, `transfer` |
-| Realm | Claim, Transfer | `/atomicals/create/realm/claim`, `transfer` |
-| Subrealm | Claim, Pay, Transfer | `/atomicals/create/subrealm/claim`, `pay`, `transfer` |
-| Container | Create, Configure, Seal | `/atomicals/create/container/create`, `configure`, `seal` |
-| DMINT item | Mint, Transfer | `/atomicals/create/dmitem/mint`, `transfer` |
-| Manage | Update, Event, Separate | `/atomicals/create/manage/update`, `event`, `separate` |
-
-**Fixed supply** issues an ARC-20 token whose whole supply is created at once.
-**Manage** updates an Atomical's state or records an event on it.
-
-**Separate** gives each NFT that shares one Bitcoin output its own output at
-your address. A direct Subrealm claim needs it: the claim spends the parent
-Realm, and the Atomicals index then keeps the parent and the new Subrealm on
-the same output. While they share it, Studio refuses to update, transfer or
-claim with either one and links to Separate with the Atomical filled in.
-Separate orders the outputs the way the index does, lists which NFT goes to
-which output before you sign, and refuses an output that also holds an ARC-20
-balance, which it could not carry over safely.
-
-If your wallet has no confirmed plain Bitcoin output large enough for an
-operation, Studio says so and names the amount needed. It is not reported as
-a service outage.
-
-**DMINT item** mints follow the container's rules. When the rule that
-matches the item asks for a payment, Studio reads it from the index first and
-shows every amount and payee before anything is signed. The button then reads
-**Authorize mint and payment**, and your wallet signs exactly that payment
-with the mint. If the container owner changes the rules before you sign, the
-mint is refused with that reason and nothing is paid.
-
-A tool the server cannot run right now stays visible and says
-**Unavailable**, with the reason. Nothing you press on an unavailable tool
-creates a transaction.
-
-## Which wallet signs
-
-Studio never holds a key. Each step opens your wallet, and the wallet is the
-final authorization.
-
-| Tools | Wallet |
+| Make | Start here |
 | --- | --- |
-| NFT, Realm, Subrealm, Container configure, Manage | [Wizz Wallet](/docs-core/wallets/connecting/) |
-| ARC-20 deploy, mint, transfer | Any wallet Core supports |
-| ARC-20 fixed supply, Container create and seal, DMINT item mint and transfer | A wallet that reports its network and account explicitly |
+| A token | [New token](https://www.bitcoinuniverse.io/atomicals/create/arc20/deploy) or [mint one that exists](https://www.bitcoinuniverse.io/atomicals/create/arc20/mint) |
+| A token with a fixed amount | [Fixed supply](https://www.bitcoinuniverse.io/atomicals/create/arc20/issue) |
+| A picture or a file | [NFT](https://www.bitcoinuniverse.io/atomicals/create/nft/mint) |
+| A name | [Realm](https://www.bitcoinuniverse.io/atomicals/create/realm/claim) |
+| A name under a Realm | [Subrealm](https://www.bitcoinuniverse.io/atomicals/create/subrealm/claim) |
+| A collection | [Container](https://www.bitcoinuniverse.io/atomicals/create/container/create), then [set it up](https://www.bitcoinuniverse.io/atomicals/create/container/configure) and [close it](https://www.bitcoinuniverse.io/atomicals/create/container/seal) |
+| An item from a collection | [DMINT item](https://www.bitcoinuniverse.io/atomicals/create/dmitem/mint) |
 
-Before anything is prepared, Studio checks that the wallet is on the network
-the service runs on. If Wizz reports another network, Studio asks you to
-switch it and prepares nothing. If the Wizz account is not the one you
-connected, Studio asks you to reconnect.
+You already own one? You can [change it](https://www.bitcoinuniverse.io/atomicals/create/manage/update), send it from its own page, or
+[separate two items](https://www.bitcoinuniverse.io/atomicals/create/manage/separate) that sit on the same coin.
 
-## How a creation runs
+## Four steps
 
-Most Atomicals operations take two transactions: a **commit**, then a
-**reveal** that spends it once the commit is confirmed.
+1. Fill in the form and check the preview.
+2. Sign the first payment in your wallet.
+3. Wait. The page shows how far it is. Keep the same browser, you can close the tab.
+4. Sign the second payment when the page asks. Then it says **Done**.
 
-1. Open the tool and fill in the form.
-2. Review what Studio prepared. Nothing has been signed yet.
-3. Sign the commit in your wallet. Studio checks that the signed transaction
-   is the one it prepared before it is sent.
-4. Wait for the commit to confirm. The tracker shows the stage it is in.
-5. Sign the reveal in your wallet as soon as the commit confirms. See
-   [the reveal window](#the-reveal-window).
-6. The tracker shows **Done** once the result is indexed.
+:::caution[Do not wait with the second signature]
+A Realm or Subrealm must be finished within **3 blocks**, about half an hour. An NFT has 100 blocks, most of a day. After
+that it is not created, and the fees are spent.
+:::
 
-Operations you start are listed on the page, and stay listed after a reload.
-Open one to see its stage or to continue it. The list, and what Studio needs
-to continue an operation, are kept in this browser, so you can close the tab
-and come back later in the same browser to finish, for example to pay for a
-Subrealm claim. Another browser or device cannot continue it.
+## Which wallet?
 
-A failed, cancelled, or expired operation says so. It is never shown as
-complete.
+| You make | Use |
+| --- | --- |
+| A token | Any wallet that Core offers |
+| An NFT, a Realm, a Subrealm, or a change | [Wizz](/docs-core/wallets/connecting/) |
 
-## The reveal window
+For the other tools, Core tells you if your wallet fits.
 
-The Atomicals index creates a Realm or Subrealm only when its reveal is mined
-within **3 blocks** of the commit, and an NFT within **100 blocks**. A later
-reveal would confirm and create nothing. Once the window has closed, the server
-refuses the reveal (`REVEAL_WINDOW_CLOSED`) and the operation expires, so
-Studio no longer offers it.
+## It stops
 
-For a Realm or direct Subrealm claim, Studio offers the reveal as soon as the
-commit is in the mempool, so both can confirm in the same block. Sign it
-then; a network that mines several blocks in quick succession can close a
-3-block window in minutes.
-
-## Coming from `/inscribe`
-
-`bitcoinuniverse.io/inscribe` is an ordinary page, not a redirect. It links to
-Atomicals Studio, and to the separate Inscribe application for other
-protocols. Inscribe opens only when you follow that link.
+| You see | Do this |
+| --- | --- |
+| **Unavailable** | This tool is closed at the moment. The reason is next to it. Nothing was paid |
+| It needs more plain bitcoin | Send the amount it names to your payment address and wait for a block |
+| Wrong network or account | Change it in Wizz and connect again |
+| It points to **Separate** | Two items share one coin. Separate them first |
+| The operation expired | The time was over. Start again |
+| Your list is empty | Open the browser you started in. Another one does not know it |
 
 ## Next
 
-- [Atomicals markets](/docs-core/markets/atomicals/), to trade what you created
-- [Connecting a wallet](/docs-core/wallets/connecting/)
-- [Transaction safety](/docs-core/wallets/transaction-safety/)
+- [Sell what you made](/docs-core/markets/atomicals/)
+
+<Provenance
+  repo="bitcoinuniverseio/core (private)"
+  source="frontend/src/pages/AtomicalsStudio/, frontend/src/services/atomicals-studio/studio-catalog.js"
+  chain="bitcoin"
+  network="mainnet"
+  verified="2026-12-27"
+/>

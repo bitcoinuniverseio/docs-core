@@ -1,0 +1,55 @@
+---
+/* How to read any value on screen: four signs, each with its meaning. */
+const values = [
+  { sign: '12', tone: 'live', title: 'We counted', text: 'There are twelve.' },
+  { sign: '0', tone: 'live', title: 'We counted, none', text: 'There is really nothing.' },
+  { sign: '-', tone: 'stale', title: 'We do not know', text: 'It never means zero.' },
+  { sign: '!', tone: 'stale', title: 'No answer', text: 'Try again in a minute.' },
+];
+---
+
+<ul class="not-content reading">
+  {values.map(({ sign, tone, title, text }) => (
+    <li>
+      <span class={`sign ${tone}`} aria-hidden="true">{sign}</span>
+      <strong>{title}</strong>
+      <span>{text}</span>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .reading {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 0.75rem;
+    list-style: none;
+    margin: 1.25rem 0 2rem;
+    padding: 0;
+  }
+  li {
+    display: grid;
+    grid-template-columns: 4.5rem 1fr;
+    column-gap: 1rem;
+    align-items: center;
+    padding: 1rem;
+    border: 1px solid var(--bu-grid);
+    border-radius: 14px;
+    background: var(--bu-surface-raised);
+    font-size: 1.0625rem;
+    line-height: 1.4;
+  }
+  .sign {
+    grid-row: 1 / span 2;
+    display: grid;
+    place-items: center;
+    height: 4.5rem;
+    border-radius: 12px;
+    font-size: 1.75rem;
+    font-weight: 700;
+  }
+  .live { background: var(--bu-signal-dim); color: var(--bu-signal-text); }
+  .stale { background: var(--bu-stale-dim); color: var(--bu-stale-text); }
+  strong { align-self: end; color: var(--sl-color-white); }
+  li > span:last-child { align-self: start; color: var(--sl-color-gray-2); }
+</style>

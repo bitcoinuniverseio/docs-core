@@ -1,6 +1,6 @@
 ---
 /*
- * The source line that sits under the H1 of every material page.
+ * When a page was last checked, with its source folded away.
  *
  * A documentation page about a live product is a claim about that product at
  * a moment in time. This strip says which repository and file the claim was
@@ -31,13 +31,16 @@ const {
   lifecycle,
   verified,
 } = Astro.props;
+
+const day = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(verified));
 ---
 
-<div class="provenance">
-  <div><b>Source</b> <span>{repo}</span></div>
-  {source && <div><b>Path</b> <span>{source}</span></div>}
-  <div><b>Chain</b> <span>{chain}</span></div>
-  <div><b>Network</b> <span>{network}</span></div>
-  {lifecycle && <div><b>Lifecycle</b> <span>{lifecycle}</span></div>}
-  <div><b>Verified</b> <span>{verified}</span></div>
-</div>
+<details class="provenance not-content">
+  <summary>Checked <time datetime={verified}>{day}</time></summary>
+  <dl>
+    <div><dt>Source</dt><dd>{repo}</dd></div>
+    {source && <div><dt>Where</dt><dd>{source}</dd></div>}
+    <div><dt>Chain</dt><dd>{chain}, {network}</dd></div>
+    {lifecycle && <div><dt>State</dt><dd>{lifecycle}</dd></div>}
+  </dl>
+</details>

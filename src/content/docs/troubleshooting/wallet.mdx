@@ -1,75 +1,55 @@
 ---
-title: Wallet and signing problems
+title: The wallet does not work
 description: >-
-  A wallet that will not connect, a form that disables itself, a purchase
-  refused over runes, a missing asset: what each one means and what to do.
+  It will not connect, it will not sign, or an item is missing. Find what you see.
 sidebar:
   order: 3
 ---
 
 import Provenance from '../../../components/Provenance.astro';
 
+## It does not connect
+
+| You see | Do this |
+| --- | --- |
+| **Install** next to your wallet | Install it from its own website, then reload the page |
+| **Unlock** | Open the wallet, enter your password and try again |
+| No wallet window | Look for it behind the browser. Then reload and press **Connect Wallet** once |
+| No wallet works on your phone | [Connect on a phone](/docs-core/wallets/connecting/#on-a-phone) |
+| The wrong network | Choose Bitcoin mainnet in the wallet. For Dogecoin items, choose Dogecoin |
+
+## It does not sign
+
+| You see | Do this |
+| --- | --- |
+| **Unlock and reconnect** | Unlock the wallet and connect again. Nothing was sent |
+| Universe Wallet shows an error | The Chrome version 2.0.26 cannot sign yet. Use another wallet |
+| **Your wallet needs small outputs** | Send yourself two small payments first. [Why](/docs-core/markets/ordex/) |
+| An error after you signed | Do not sign again. Open [Activity](/docs-core/portfolio/activity/) and look first |
+| The price changed | Reload the page and read the new price |
+| A request you did not start | **Reject it** |
+
+## Something is missing
+
+| You see | Do this |
+| --- | --- |
+| An item is not in your portfolio | Most wallets have two addresses. Search the other one |
+| **Unavailable** instead of a balance | Try again in a few minutes. Your coins are still there |
+| You bought it, but it is not there | Wait for the next blocks. [How long it takes](/docs-core/protocols/confirmation-and-reorg/) |
+
+## Can I cancel?
+
+Before it is sent, yes: press **Reject** in the wallet. After it is sent, nobody can take it back.
+
+## Still stuck?
+
+[Ask us](/docs-core/reference/support/). Send the address or the payment number. Never send your 12 words, a key or a
+backup, to anyone.
+
 <Provenance
   repo="bitcoinuniverseio/core (private)"
   source="frontend/src/util/wallet.js, Marketplace v1 action flow"
   chain="bitcoin, dogecoin"
   network="mainnet"
-  verified="2026-09-01"
+  verified="2026-12-27"
 />
-
-## Connection
-
-| Symptom | Cause | What to do |
-| --- | --- | --- |
-| The wallet is not offered at all | Its provider is not exposed to the page | Install from the wallet's own release channel, then reload |
-| The wallet is offered but connecting does nothing | The wallet is locked | Unlock it and connect again |
-| On a phone, the wallet cannot connect | Only Wizz and Xverse can complete a mobile connection | Open Core inside Wizz Discovery, or use Xverse, which hands off to its app from an ordinary mobile browser. For UniSat and OKX, open Core inside that wallet's own app browser |
-| Core says the network is unsupported | The wallet is on the wrong network | Switch to Bitcoin mainnet, or the Dogecoin network for a Dogecoin action |
-| Nothing happens and no prompt appears | A previous connection attempt may still be in flight | Wait for it to time out, then retry once |
-
-Core does not offer to install a desktop extension on a touch device, because
-there is nothing there to install. If you see an extension download link on a
-phone, that is a defect worth reporting.
-
-## Signing
-
-| Symptom | Cause | What to do |
-| --- | --- | --- |
-| The listing form is disabled with an unlock-and-reconnect message | The connected extension stopped exposing a signer | Unlock and reconnect. Nothing was prepared and nothing was signed |
-| The purchase is refused over runes | The transaction would burn a rune balance, or an output has not been examined by the rune index | Do not route around it in another tool. Nothing else can detect this |
-| "A wallet holding no small outputs" | You have no outputs suitable for an Ordex purchase | Create a couple of small ordinary outputs first. See [Ordex](/docs-core/markets/ordex/) |
-| The action failed after you signed | A required ownership, output, fee, or signature check did not match | This is fail-closed behaviour. Refresh market state before retrying |
-| An edit was refused on a revision mismatch | The listing changed between your reading and your signing | Refresh and read the current state first |
-| A wallet prompt appeared that you did not start | Something else is driving your wallet | **Reject it.** See [private chat verification](/docs-core/wallets/chat-verification/) |
-| The wallet shows outputs you do not recognise | Read them carefully. The wallet is the final authorization boundary | Do not approve anything you do not understand |
-
-## Missing assets
-
-| Symptom | Cause | What to do |
-| --- | --- | --- |
-| An asset is missing from Portfolio | It may be held under the other address role. Most wallets expose a payment address and an ordinals address | Check the other address in the [address view](/docs-core/explorer/addresses/) |
-| A card is stuck on **checking** | The listing read has not succeeded yet | Wait. Do not assume the asset is unlisted |
-| A balance reads **unavailable** | Neither the portfolio index nor the address-statistics fallback returned valid evidence | Retry. Do not conclude the wallet is empty |
-| An ARC-20 balance shows unavailable | The Atomicals index cannot answer | Retry. It is never shown as zero, so this is an outage rather than an empty wallet |
-
-## After a broadcast
-
-| Symptom | Cause | What to do |
-| --- | --- | --- |
-| The transaction confirmed but the trade is still pending | Most protocols also require the protocol-level state transition to be observed at a stable index checkpoint | Check `/indexer-health` for that protocol. It may be waiting on an index rather than on the chain |
-| The transaction disappeared from the mempool | It was dropped or replaced | For the 16 protocols with automatic reconciliation, the order is reopened or invalidated deterministically. For the other 13, check in your own wallet or a block explorer |
-| You want to cancel a broadcast | You cannot | A broadcast transaction cannot be recalled |
-
-## Never
-
-- Never share a seed phrase, private key, wallet backup, or recovery code, with
-  anyone, in any channel. Nobody working on Bitcoin Universe will ever ask.
-- Never approve a request because a support account is pressuring you to act.
-- Never demonstrate a defect with a real transaction when a description or a
-  testnet reproduction would show the same thing.
-
-## Next
-
-- [Connecting a wallet](/docs-core/wallets/connecting/)
-- [Transaction safety](/docs-core/wallets/transaction-safety/)
-- [Asset-bearing outputs](/docs-core/explorer/asset-bearing-outputs/)
