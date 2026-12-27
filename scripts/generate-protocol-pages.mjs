@@ -28,8 +28,8 @@ const OUT = fileURLToPath(new URL('../src/content/docs/protocols/detail/', impor
 function description(p) {
   const supported = supportedActions(p);
   return supported.has('buy') || supported.has('list')
-    ? `What Core is built to do with ${p.displayName}, what it is not, and how to see whether trading is open right now.`
-    : `What you can see of ${p.displayName} in Core, and why it cannot be traded there.`;
+    ? `Look, buy, sell or make an offer: what Core can do with ${p.displayName}, and who runs the trade.`
+    : `What you can see of ${p.displayName} in Core.`;
 }
 
 /*
@@ -99,6 +99,14 @@ sidebar:
 import ProtocolDetail from '../../../../components/ProtocolDetail.astro';
 import Provenance from '../../../../components/Provenance.astro';
 
+<ProtocolDetail id="${p.id}" />
+
+## Next
+
+- [Everything Core supports](/docs-core/protocols/support-matrix/)
+- [Before your first trade](/docs-core/wallets/market-safety/)
+- [What the words mean](/docs-core/protocols/how-to-read/)
+
 <Provenance
   repo="bitcoinuniverseio/core (private)"
   source="backend/packages/ecosystem-contracts/lib/protocols.js"
@@ -107,14 +115,6 @@ import Provenance from '../../../../components/Provenance.astro';
   lifecycle="${AVAILABILITY[p.marketplace.availability].label}"
   verified="${VERIFIED}"
 />
-
-<ProtocolDetail id="${p.id}" />
-
-## Read this alongside
-
-- [The support matrix](/docs-core/protocols/support-matrix/), for how ${p.displayName} compares with the other ${marketplaceProtocols.length - 1} marketplace protocols.
-- [How to read a protocol row](/docs-core/protocols/how-to-read/), for what each value on this page means.
-- [Market safety](/docs-core/wallets/market-safety/), before acting on anything here.
 `;
 }
 

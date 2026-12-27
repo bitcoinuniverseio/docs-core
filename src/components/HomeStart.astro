@@ -1,0 +1,62 @@
+---
+/*
+ * The home page below the headline: what do you want to do, and which
+ * protocols are there. Names, logos and the count come from the registry.
+ */
+import { Image } from 'astro:assets';
+import { counts, marketplaceProtocols, slugFor } from '../data/registry.mjs';
+import { logo, plate } from '../data/logos';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const TASKS = [
+  { name: 'Look it up', text: 'A payment, an address, a token', href: '/explorer/search/', path: 'M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13zM15.500 15.500 20 20' },
+  { name: 'Buy', text: 'From another person, with your wallet', href: '/markets/buy/', path: 'M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2' },
+  { name: 'Sell', text: 'Set a price and sign', href: '/markets/list/', path: 'M3 12V4h8l10 10-8 7zM7.500 8v.01' },
+  { name: 'See what you own', text: 'Everything in one list', href: '/portfolio/portfolio/', path: 'M4 7h16v12H4zM4 7l2-3h12l2 3M15 13h.01' },
+];
+// One tile for each logo, in the order of the registry.
+const SHOWN = ['ordinals', 'runes', 'brc20', 'stamps', 'src20', 'realms', 'alkanes', 'mezcal', 'tap', 'bitmap', 'doginals', 'drc20'];
+const shown = SHOWN.map((id) => marketplaceProtocols.find((p) => p.id === id)).filter((p) => p && logo(p.id));
+---
+
+<ul class="not-content tasks" aria-label="What do you want to do?">
+  {TASKS.map((task) => (
+    <li><a href={base + task.href}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d={task.path} /></svg>
+      <b>{task.name}</b><span>{task.text}</span>
+    </a></li>
+  ))}
+</ul>
+
+<section class="not-content" aria-labelledby="protocols">
+  <h2 id="protocols">What can I trade?</h2>
+  <ul class="logos">
+    {shown.map((p) => (
+      <li><a href={`${base}/protocols/detail/${slugFor(p.id)}/`}>
+        <Image src={logo(p.id)} alt="" width={72} height={72} data-plate={plate(p.id)} />
+        <span>{p.displayName}</span>
+      </a></li>
+    ))}
+  </ul>
+  <p class="all"><a class="go" href={`${base}/protocols/support-matrix/`}>See all {counts.marketplaceProtocols}</a></p>
+</section>
+
+<style>
+  .tasks, .logos { display: grid; gap: 1rem; list-style: none; margin: 0; padding: 0; }
+  .tasks { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+  li { margin: 0; }
+  a { color: var(--sl-color-white); text-decoration: none; }
+  .tasks a { align-content: center; background: var(--bu-surface-raised); border: 1px solid var(--bu-grid); border-radius: 20px; box-sizing: border-box; display: grid; gap: 0.5rem; height: 100%; justify-items: center; min-height: 12rem; padding: 1.5rem 1rem; text-align: center; }
+  .tasks a:hover, .logos a:hover { border-color: var(--bu-signal); }
+  .tasks svg { color: var(--bu-signal-text); fill: none; height: 56px; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.75; width: 56px; }
+  .tasks b { font-size: 1.375rem; line-height: 1.25; }
+  .tasks span { color: var(--bu-muted); font-size: 1rem; line-height: 1.4; }
+  h2 { color: var(--sl-color-white); font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.5rem); line-height: 1.2; margin: 4rem 0 1.5rem; text-align: center; }
+  .logos { grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr)); }
+  .logos a { border: 1px solid transparent; border-radius: 16px; display: grid; font-weight: 600; gap: 0.6rem; justify-items: center; padding: 0.75rem 0.25rem; text-align: center; }
+  .logos img { border-radius: 18px; height: 72px; object-fit: contain; width: 72px; }
+  .logos img[data-plate='dark'] { background: #101418; padding: 8px; }
+  .logos img[data-plate='light'] { background: #fff; padding: 5px; }
+  .all { margin: 1.5rem 0 0; text-align: center; }
+  .go { align-items: center; border: 1px solid var(--bu-signal-text); border-radius: 999px; color: var(--bu-signal-text); display: inline-flex; font-weight: 700; min-height: 48px; padding: 0 1.5rem; }
+</style>
