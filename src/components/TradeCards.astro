@@ -6,18 +6,9 @@
  */
 import { Image } from 'astro:assets';
 import { marketplaceProtocols, supportedActions, slugFor } from '../data/registry.mjs';
+import { initials, logo, plate } from '../data/logos';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const files = import.meta.glob<{ default: ImageMetadata }>('../assets/home/logo-*.webp', { eager: true });
-const LOGO: Record<string, string> = {
-  arc20: 'atomicals', atomicals_nft: 'atomicals', realms: 'atomicals', subrealms: 'atomicals',
-  runes_native: 'runes', tap_doge: 'tap', dmt: 'tap', op_return: 'op-return', op_names: 'op-return',
-  op_inscriptions: 'op-return', op_drop: 'op-drop', rare_sats: 'ordinals', ordex: 'ordinals',
-};
-const logo = (id: string) => files[`../assets/home/logo-${LOGO[id] ?? id}.webp`]?.default;
-// White marks need a dark plate, black marks a light one, in both themes.
-const DARK = ['ordinals', 'tap'];
-const plate = (id: string) => (DARK.includes(LOGO[id] ?? id) ? 'dark' : ['stamps'].includes(id) ? 'light' : undefined);
 const verbs = (protocol: (typeof marketplaceProtocols)[number]) => {
   const can = supportedActions(protocol);
   return [can.has('buy') && 'Buy', can.has('list') && 'Sell', can.has('make-offer') && 'Offers'].filter(Boolean).join(' · ');
@@ -41,7 +32,7 @@ const GROUPS = [
             <a href={`${base}/protocols/detail/${slugFor(protocol.id)}/`}>
               {image
                 ? <Image src={image} alt="" width={48} height={48} data-plate={plate(protocol.id)} />
-                : <span class="initials" aria-hidden="true">{protocol.displayName.replace(/[^A-Za-z0-9]/g, '').slice(0, 2).toUpperCase()}</span>}
+                : <span class="initials" aria-hidden="true">{initials(protocol.displayName)}</span>}
               <span class="name">{protocol.displayName}</span>
               {index === 0 && <span class="verbs">{verbs(protocol)}</span>}
             </a>
