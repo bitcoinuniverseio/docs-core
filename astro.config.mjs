@@ -97,8 +97,8 @@ export default defineConfig({
         {
           label: 'Protocol support',
           items: [
-            { label: 'The support matrix', slug: 'protocols/support-matrix' },
-            { label: 'How to read a protocol row', slug: 'protocols/how-to-read' },
+            { label: 'What you can trade', slug: 'protocols/support-matrix' },
+            { label: 'What the words mean', slug: 'protocols/how-to-read' },
             { label: 'Confirmation and reorg policy', slug: 'protocols/confirmation-and-reorg' },
             { label: 'Indexer sources of truth', slug: 'protocols/indexer-sources' },
             { label: 'Coverage beyond the marketplace', slug: 'protocols/coverage' },
@@ -192,7 +192,7 @@ export default defineConfig({
           label: 'Troubleshooting',
           items: [
             { label: 'Start here', slug: 'troubleshooting' },
-            { label: 'Market and reader states', slug: 'troubleshooting/states' },
+            { label: 'What a message means', slug: 'troubleshooting/states' },
             { label: 'Wallet and signing problems', slug: 'troubleshooting/wallet' },
           ],
         },
