@@ -1,0 +1,57 @@
+---
+/* The wallets Core offers, with what works where. Checked against WALLET_META in Core. */
+import { Image } from 'astro:assets';
+import okx from '../assets/wallets/okx.webp';
+import unisat from '../assets/wallets/unisat.webp';
+import universe from '../assets/wallets/universe.webp';
+import wizz from '../assets/wallets/wizz.webp';
+import xverse from '../assets/wallets/xverse.webp';
+
+const wallets = [
+  { name: 'Xverse', logo: xverse, computer: 'Extension', phone: 'Opens the app', href: 'https://www.xverse.app/download' },
+  { name: 'Wizz', logo: wizz, computer: 'Extension', phone: 'In Wizz Discovery', href: 'https://docs.wizz.cash/wizz-wallet/wallet/mobile-wallet' },
+  { name: 'UniSat', logo: unisat, computer: 'Extension', phone: 'In its app browser', href: 'https://unisat.io/download' },
+  { name: 'OKX Wallet', logo: okx, computer: 'Extension', phone: 'In its app browser', href: 'https://www.okx.com/web3' },
+  { name: 'Universe', logo: universe, computer: 'Extension. Connects, cannot sign yet', phone: 'Universe Web Wallet', href: 'https://wallet.bitcoinuniverse.io/' },
+];
+---
+
+<ul class="not-content wallets">
+  {wallets.map((wallet) => (
+    <li>
+      <Image src={wallet.logo} alt="" width={48} height={48} />
+      <a href={wallet.href}>{wallet.name}</a>
+      <dl>
+        <div><dt>Computer</dt><dd>{wallet.computer}</dd></div>
+        <div><dt>Phone</dt><dd>{wallet.phone}</dd></div>
+      </dl>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .wallets {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 0.75rem;
+    list-style: none;
+    margin: 1rem 0 2rem;
+    padding: 0;
+  }
+  li {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 0.25rem 0.875rem;
+    align-items: center;
+    padding: 1rem;
+    border: 1px solid var(--bu-grid);
+    border-radius: 14px;
+    background: var(--bu-surface-raised);
+  }
+  img { width: 48px; height: 48px; border-radius: 12px; object-fit: contain; }
+  a { justify-self: start; padding-block: 0.5rem; font-size: 1.125rem; font-weight: 700; color: var(--sl-color-white); }
+  dl { grid-column: 1 / -1; margin: 0.25rem 0 0; font-size: 1rem; line-height: 1.4; }
+  dl div { display: grid; grid-template-columns: 6rem 1fr; padding-block: 0.25rem; }
+  dt { color: var(--sl-color-gray-3); }
+  dd { margin: 0; color: var(--sl-color-gray-1); }
+</style>

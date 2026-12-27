@@ -22,6 +22,10 @@ const EXTENSIONS = new Set(['.md', '.mdx', '.astro', '.json', '.mjs', '.js', '.c
 const ALLOWED_HOSTS = [
   'bitcoinuniverse.io',
   'bitcoinuniverseio.github.io',
+  // Our own public apps.
+  'stampdex.fun',
+  'zordinals.run',
+  'bitmapworld.run',
   'github.com',
   'discord.gg',
   't.me',

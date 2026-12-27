@@ -99,7 +99,7 @@ export default defineConfig({
           items: [
             { label: 'What you can trade', slug: 'protocols/support-matrix' },
             { label: 'What the words mean', slug: 'protocols/how-to-read' },
-            { label: 'Confirmation and reorg policy', slug: 'protocols/confirmation-and-reorg' },
+            { label: 'How long a trade takes', slug: 'protocols/confirmation-and-reorg' },
             { label: 'Indexer sources of truth', slug: 'protocols/indexer-sources' },
             { label: 'Coverage beyond the marketplace', slug: 'protocols/coverage' },
             {
@@ -127,7 +127,7 @@ export default defineConfig({
           items: [
             { label: 'Portfolio', slug: 'portfolio/portfolio' },
             { label: 'Activity', slug: 'portfolio/activity' },
-            { label: 'Task: manage assets from Portfolio', slug: 'portfolio/manage-assets' },
+            { label: 'Do more with what you own', slug: 'portfolio/manage-assets' },
           ],
         },
         {
@@ -139,11 +139,11 @@ export default defineConfig({
           items: [
             { label: 'How a market works', slug: 'markets/how-markets-work' },
             { label: 'Browsing a market', slug: 'markets/browsing' },
-            { label: 'Task: buy a listing', slug: 'markets/buy' },
-            { label: 'Task: list an asset', slug: 'markets/list' },
-            { label: 'Task: update or delist', slug: 'markets/update-and-delist' },
+            { label: 'Buy', slug: 'markets/buy' },
+            { label: 'Sell', slug: 'markets/list' },
+            { label: 'Change a price or stop selling', slug: 'markets/update-and-delist' },
             { label: 'Collection markets', slug: 'markets/collection-markets' },
-            { label: 'Task: add an Ordinals collection', slug: 'markets/collection-imports' },
+            { label: 'Add your collection', slug: 'markets/collection-imports' },
             { label: 'Ordex', slug: 'markets/ordex' },
             { label: 'Atomicals', slug: 'markets/atomicals' },
             { label: 'Marketplace v1 gates', slug: 'markets/marketplace-v1' },
@@ -163,9 +163,9 @@ export default defineConfig({
         {
           label: 'Wallets and signing',
           items: [
-            { label: 'Connecting a wallet', slug: 'wallets/connecting' },
+            { label: 'Connect a wallet', slug: 'wallets/connecting' },
             { label: 'Transaction safety', slug: 'wallets/transaction-safety' },
-            { label: 'Market safety', slug: 'wallets/market-safety' },
+            { label: 'Before your first trade', slug: 'wallets/market-safety' },
             { label: 'Private chat verification', slug: 'wallets/chat-verification' },
             { label: 'Universe Web and Shielded Wallet', slug: 'wallets/universe-web-and-shielded' },
           ],
@@ -193,7 +193,7 @@ export default defineConfig({
           items: [
             { label: 'Start here', slug: 'troubleshooting' },
             { label: 'What a message means', slug: 'troubleshooting/states' },
-            { label: 'Wallet and signing problems', slug: 'troubleshooting/wallet' },
+            { label: 'The wallet does not work', slug: 'troubleshooting/wallet' },
           ],
         },
         {
@@ -202,7 +202,7 @@ export default defineConfig({
             { label: 'Glossary', slug: 'reference/glossary' },
             { label: 'Changelog', slug: 'reference/changelog' },
             { label: 'Moved pages', slug: 'reference/moved-pages' },
-            { label: 'Support', slug: 'reference/support' },
+            { label: 'Ask us', slug: 'reference/support' },
           ],
         },
       ],

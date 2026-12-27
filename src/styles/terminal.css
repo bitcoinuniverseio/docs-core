@@ -320,41 +320,41 @@ body {
 }
 
 /* ------------------------------------------------- provenance strip */
-/* Sits under the H1 of every material page and says where the page's facts
- * were read from, and when they were last checked against the product. */
+/* When a page was last checked. The source opens on demand. */
 .provenance {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.15rem 1.1rem;
+  margin-block: 0 1.75rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--bu-muted);
+}
+
+.provenance summary {
+  display: inline-block;
+  min-height: 44px;
+  padding-block: 0.7rem;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--bu-grid-strong);
+  text-underline-offset: 0.25em;
+}
+
+.provenance dl {
+  margin: 0;
+  padding: 0.75rem 1rem;
   border: 1px solid var(--bu-grid);
-  border-left: 3px solid var(--bu-signal);
   border-radius: var(--bu-radius);
   background: var(--bu-surface);
-  padding: 0.6rem 0.8rem;
-  margin-block: 0 1.75rem;
-  font-size: 0.75rem;
-  line-height: 1.5;
 }
 
-.provenance > div {
-  display: flex;
-  gap: 0.35rem;
-  min-width: 0;
+.provenance dl > div {
+  display: grid;
+  grid-template-columns: 5rem 1fr;
+  gap: 0.5rem;
+  padding-block: 0.15rem;
 }
 
-.provenance b {
-  font-family: var(--bu-font-mono);
-  font-size: 0.65rem;
-  font-weight: 600;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  color: var(--bu-muted);
-  align-self: center;
-}
-
-.provenance span,
-.provenance a {
-  font-family: var(--bu-font-mono);
+.provenance dd {
+  margin: 0;
   overflow-wrap: anywhere;
 }
 
