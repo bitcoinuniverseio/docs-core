@@ -37,10 +37,10 @@ Most protocols have no second index to fall back on. If the index is down, Core 
 
 ```bash
 curl -s https://api.bitcoinuniverse.io/indexer-health \
-  | jq '.data[] | select(.protocolId=="ordinals") | {source, tip, nodeTip, status, reasonCode}'
+  | jq '.data[] | select(.protocolId=="ordinals") | {index: .configuredIndexers.primary, tip, nodeTip, status, lastSuccess}'
 ```
 
-`configuredIndexers` is the plan. `source` is who really answered. If they differ, believe `source`.
+`index` is the one Core uses. `lastSuccess` tells you when it last answered.
 
 ## Next
 
