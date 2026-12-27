@@ -1,96 +1,50 @@
 ---
 title: Bitcoin and Dogecoin data
 description: >-
-  The availability contract behind chain data: no public-provider fallback,
-  bounded retries and a circuit breaker, validated short-lived caching, and
-  what an outage actually looks like.
+  Blocks, payments, addresses and fees come from our own servers.
 sidebar:
   order: 3
 ---
 
 import Provenance from '../../../components/Provenance.astro';
 
-<Provenance
-  repo="bitcoinuniverseio/core (private)"
-  source="backend provider registry and mempool facade"
-  chain="bitcoin, dogecoin"
-  network="mainnet"
-  verified="2026-09-01"
-/>
+Blocks, payments, addresses, coins and fees come from **our own servers**. No outside service steps in when one of them is
+down.
 
-Two different things are often confused, so they are stated apart.
+| When this happens | Core does this |
+| --- | --- |
+| A server is slow | Tries again a few times, then waits |
+| The answer looks wrong | Throws it away |
+| A short interruption | Shows a checked answer from a moment ago, for fees and the newest block |
+| It stays down | Says "unavailable". Never an empty wallet, never a zero |
 
-**Chain data** is chain height, blocks, transactions, address activity, address
-UTXOs, and fee estimates. It comes from Universe-operated services.
+**Wait until it is back before you sign.** An old answer can name a coin that is already spent.
 
-**Protocol data** is what a metaprotocol index says about assets. Some families
-are read through an external provider.
-[Where each number comes from](/docs-core/data/provenance/) covers that side.
+## When you send
 
-This page is about the first.
+A payment is sent **once**. If the answer gets lost, Core first looks whether the payment is already there. It never sends
+it a second time by itself.
 
-## The contract
-
-- Normal healthy requests stay within Universe-operated infrastructure.
-- **There is no public-provider fallback.** A failed or slow service uses
-  bounded retries and a circuit breaker, and is retried after a cooldown rather
-  than being redirected to a public provider.
-- Responses are checked for the expected content and shape before they are
-  shown or used by a transaction workflow.
-- Fee and chain-tip responses may use short-lived **validated** cache entries
-  to smooth a brief interruption. Identical requests arriving together share
-  one read rather than each opening their own.
-- The public health contract reads its verified Bitcoin mainnet head through
-  the same provider registry. An unavailable or invalid chain tip makes
-  application read readiness **fail closed**.
-- A failed protocol indexer stays visible in health diagnostics but never
-  replaces the authoritative chain head with a zero.
-- Address UTXO failure is reported as unavailable. It is never presented as a
-  confirmed empty wallet.
-- The primary service uses overlapping workers, so routine software reloads do
-  not interrupt chain requests.
-
-## Caching
-
-Inscription images and previews are immutable, so they are cached and served
-with a long-lived immutable cache header and a content fingerprint. A browser
-that already holds a copy revalidates without downloading it again, which keeps
-a gallery of many tiles from competing with ordinary chain reads.
-
-Health responses are the opposite: `Cache-Control: no-store`. A cached
-readiness answer would be worse than none.
-
-## Broadcasts
-
-A transaction broadcast is submitted **once**. If the network response is
-uncertain, Core checks whether the transaction is already visible before
-returning success. It does not blindly send the same transaction to a second
-provider, and there is no second provider to send it to.
-
-## During an outage
-
-If the Universe-operated service is unavailable or returns invalid data, the
-API returns an explicit unavailable response. Short-lived validated cache
-entries may smooth a momentary interruption; a real outage produces a failure,
-not a stale figure.
-
-**Wait for recovery and refresh chain state before signing or repeating an
-action.** Acting on stale chain data is how a purchase gets built around an
-output that is already spent.
-
-## Reading the tip yourself
+## Read it yourself
 
 ```bash
 curl -s https://api.bitcoinuniverse.io/mempool/api/blocks/tip/height
 curl -s https://api.bitcoinuniverse.io/mempool/api/v1/fees/recommended
 ```
 
-Every response carries `X-Universe-Release`, `X-Request-Id`, and a
-`Server-Timing` header attributing the time to database, upstream, and
-application work. Quote the request id when reporting a problem.
+Something wrong? Send us the `X-Request-Id` of the answer.
+
+Pictures of inscriptions never change, so your browser keeps them. Health answers are never kept.
 
 ## Next
 
-- [The public reader boundary](/docs-core/data/reader-boundary/)
 - [Blocks](/docs-core/explorer/blocks/)
-- [Health and readiness](/docs-core/api/health/)
+- [What the public API allows](/docs-core/data/reader-boundary/)
+
+<Provenance
+  repo="bitcoinuniverseio/core (private)"
+  source="backend provider registry and mempool facade"
+  chain="bitcoin, dogecoin"
+  network="mainnet"
+  verified="2026-12-27"
+/>

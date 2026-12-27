@@ -239,6 +239,13 @@ body {
   white-space: nowrap;
 }
 
+/* Built, which says nothing about being open now: never the live colour. */
+.chip-built {
+  color: var(--sl-color-white);
+  border-color: var(--bu-grid-strong);
+  background: var(--bu-surface-raised);
+}
+
 .chip-live {
   color: var(--bu-signal-text);
   background: var(--bu-signal-dim);

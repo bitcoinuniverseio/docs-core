@@ -24,11 +24,13 @@ who owns the order book and how far Core's own responsibility extends.
 
 ## Three kinds of market
 
+This is how each market is built. It does not say whether it is open right now.
+
 | Kind | Registry mode | Who owns the book | Protocols |
 | --- | --- | --- | --- |
-| **Core executes** | `in-app-execution` | Core, in a durable order journal | 11, including Ordinals, the four Atomicals markets, TAP, DMT, UNAT, Bitmap, Names |
+| **Core executes** | `in-app-execution` | Core, in a durable order journal | 17, including Ordinals, Runes, Alkanes, Mezcal, OP-20, the four Atomicals markets, TAP, DMT, UNAT, Bitmap, Names |
 | **Core routes** | `external-execution` | An external marketplace or provider | 8, including BRC-20 (UniSat), Stamps and SRC-20 (StampDEX), the three Dogecoin protocols, DROPS, OP_DROP |
-| **Core reads only** | `read-only`, `live-read-only`, `trade-preview-only`, `psbt-routing-only` | Nobody deployed | 10, including Runes, Alkanes, Mezcal, OP-20, Rare Sats, CAT-20, Ordex |
+| **Core reads only** | `read-only`, `live-read-only`, `trade-preview-only`, `psbt-routing-only` | Nobody deployed | 5: DUST-20, CAT-20, Rare Sats, rpow, Ordex |
 
 Knowing which kind you are in tells you what a failure means. In a
 Core-executed market, an order that disappears is reconciled by Core's own

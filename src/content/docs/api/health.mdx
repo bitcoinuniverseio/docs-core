@@ -1,145 +1,67 @@
 ---
 title: Health and readiness
 description: >-
-  Reading GET /health correctly: why a 200 is not readiness, what the
-  marketplace profile means, how the three-cycle mutation gate is reported, and
-  the reason codes that name every closed gate.
+  How to ask Core if it is up, if you can read, and if you can trade.
 sidebar:
   order: 2
 ---
 
 import Provenance from '../../../components/Provenance.astro';
 
-<Provenance
-  repo="bitcoinuniverseio/core (private)"
-  source="GET /health, GET /indexer-health"
-  chain="bitcoin"
-  network="mainnet"
-  verified="2026-09-01"
-/>
+Three questions, three answers:
 
-`GET /health` is the contract that tells you whether Core can do anything, as
-distinct from whether its web server is answering.
-
-## A 200 is not readiness
-
-The endpoint answers `200` whenever it can compute an answer. Whether the
-service is *ready* is inside the body, in two independent places:
-
-```json
-{
-  "ok": true,
-  "release": "157f82ae…",
-  "marketplaceProfile": "read-only",
-  "readTraffic":     { "ready": true },
-  "mutationTraffic": { "ready": false, "status": "not_ready", "reasons": [ … ] }
-}
-```
-
-Read availability and transaction availability are reported separately on
-purpose. A healthy page is never evidence that trading is open.
-
-## `release`
-
-The exact commit the deployment was built from, also present as the
-`X-Universe-Release` header on every response. This is Core's release
-identifier. There is no semantic version string, and this documentation will
-not invent one.
-
-To check that a deployment is running what you think it is:
+| Question | Ask |
+| --- | --- |
+| Is Core up, and which version? | `GET /` and its `X-Universe-Release` header |
+| Can I read? | `GET /health`, field `readTraffic.ready` |
+| Can I trade? | `GET /health`, field `mutationTraffic.ready` |
 
 ```bash
-curl -sI https://api.bitcoinuniverse.io/health | grep -i x-universe-release
+curl -s https://api.bitcoinuniverse.io/health \
+  | jq '{release, read: .readTraffic.ready, trade: .mutationTraffic.ready}'
 ```
 
-## `marketplaceProfile`
+## The status code
 
-Which profile the deployment is running.
+`GET /health` and `GET /health/ready` answer `200` when everything that is switched on is ready. If trading is switched on
+and not ready, they answer `503`.
 
-| Value | Meaning |
+:::note[A 503 does not mean that Core is down]
+The body still tells you everything. Reading can work while trading is closed.
+:::
+
+## Why is trading closed?
+
+`mutationTraffic.reasons` is a list of fixed words. The beginning tells you the area:
+
+| Begins with | Area |
 | --- | --- |
-| `read-only` | Portfolio and market views stay online. Every trading action is closed |
-| `mutation-ready` | Trading traffic is open |
+| `authority_`, `action_authorities_` | A protocol index is not ready |
+| `deployment_manifest_` | The release is not fully described |
+| `settlement_` | Finishing trades |
+| `broadcast_` | Sending payments |
+| `marketplace_profile_` | Trading is switched off on purpose |
 
-## The mutation gate
+[When trading opens and closes](/docs-core/markets/marketplace-v1/) explains the count in `authorityCycles`.
 
-`mutationTraffic.authorityCycles` reports the gate:
+## Per protocol
 
-```json
-{
-  "completedCycles": 0,
-  "consecutiveHealthyCycles": 0,
-  "requiredHealthyCycles": 3,
-  "ready": false,
-  "total": 29, "current": 0, "stale": 0, "unknown": 29, "error": 0
-}
-```
+`GET /indexer-health` has one entry for each protocol.
+[How to read it](/docs-core/data/indexer-freshness/)
 
-All 29 protocol authorities must report current, matching evidence for
-`requiredHealthyCycles` consecutive refresh cycles before trading opens. Any
-missing, stale, conflicting, or failed authority resets
-`consecutiveHealthyCycles` to zero.
+## Asking often
 
-`current + stale + unknown + error` sums to `total`, so those four counters
-tell you exactly how far the gate is from opening. Twenty-nine in `unknown`
-means nothing has been established yet, not that 29 things are broken.
-
-## `reasons`
-
-`mutationTraffic.reasons` is a list of stable codes naming every gate that is
-closed. They are grouped by concern, so a caller can tell a configuration
-problem from a runtime one:
-
-| Prefix | Concern |
-| --- | --- |
-| `authority_…`, `action_authorities_…` | The per-protocol authority cycle |
-| `deployment_manifest_…` | The deployment manifest binding authority identity, schema, indexer revision, wallet executor, and Core release |
-| `settlement_…` | The settlement worker and its evidence authorities and finality policies |
-| `broadcast_…` | The broadcast worker and its authorities |
-| `marketplace_profile_…` | The profile itself |
-
-A reason such as `marketplace_profile_read_only` is not a fault. It is the
-deployment saying it is deliberately in the read-only profile.
-
-## `networks`
-
-Keyed by `chain:network`:
-
-```json
-"networks": {
-  "bitcoin:mainnet": {
-    "chainTip": 964969, "indexedHeight": 0, "lag": 964969,
-    "ready": false, "synchronized": false,
-    "lastSuccessfulUpdate": "2026-08-16T08:04:35.000Z",
-    "indexers": ["arc20", "mezcal"]
-  }
-}
-```
-
-`chainTip` is the verified chain head, read from Universe-operated
-infrastructure. An unavailable or invalid tip makes read readiness fail closed;
-it never degrades to zero.
-
-## `/indexer-health`
-
-The same authority cycle, plus a full entry per protocol with its index
-identity, tip, node tip, lag, freshness flags, live capabilities, and reason
-codes. [Indexer freshness](/docs-core/data/indexer-freshness/) is the page for
-reading it.
-
-## Monitoring these endpoints
-
-Both are safe to poll. Health carries `Cache-Control: no-store`, so an answer
-is never cached. Respect the rate limits, and prefer polling `/health` for a
-readiness signal and `/indexer-health` only when you need per-protocol detail:
-the second response is substantially larger.
-
-The Bitcoin Universe documentation portal is pointed at both endpoints as this
-component's status sources, declared in this repository's
-[`docs.manifest.json`](https://github.com/bitcoinuniverseio/docs-core/blob/main/docs.manifest.json).
+Both answers are never cached. For a monitor, use `/health`. The other one is much larger. A `429` means: wait.
 
 ## Next
 
-- [Indexer freshness](/docs-core/data/indexer-freshness/)
 - [OpenAPI reference](/docs-core/api/reference/)
-- [Marketplace v1 gates](/docs-core/markets/marketplace-v1/)
+- [What the public API allows](/docs-core/data/reader-boundary/)
+
+<Provenance
+  repo="bitcoinuniverseio/core (private)"
+  source="GET /, GET /health, GET /health/ready, GET /indexer-health"
+  chain="bitcoin, dogecoin"
+  network="mainnet"
+  verified="2026-12-27"
+/>

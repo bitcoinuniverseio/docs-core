@@ -1,6 +1,6 @@
 ---
 /*
- * What you can trade, as cards in three groups. Names, groups and actions come
+ * What Core supports, as cards in three groups. Names, groups and actions come
  * from the registry snapshot. It says what Core is built to do, never that a
  * market is open at this moment.
  */
@@ -23,10 +23,10 @@ const verbs = (protocol: (typeof marketplaceProtocols)[number]) => {
   return [can.has('buy') && 'Buy', can.has('list') && 'Sell', can.has('make-offer') && 'Offers'].filter(Boolean).join(' · ');
 };
 const GROUPS = [
-  { title: 'Buy and sell', text: 'Made for trading in Core.', match: ['enabled'] },
-  { title: 'Not open yet', text: 'Built, but usually switched off. You can look.', match: ['feature-gated', 'feature-gated-testnet-only'] },
+  { title: 'Supported', text: 'Core is built to do this. The button in Core tells you if it is open right now.', match: ['enabled'] },
+  { title: 'Switched off', text: 'Built, but usually switched off. You can look.', match: ['feature-gated', 'feature-gated-testnet-only'] },
   { title: 'Look only', text: 'You see prices and activity. You cannot trade it here.', match: ['read-only'] },
-].map((group) => ({ ...group, items: marketplaceProtocols.filter((p) => group.match.includes(p.marketplace.availability)) }));
+].map((group) => ({ ...group, items: marketplaceProtocols.filter((p) => p.id !== 'runes_native' && group.match.includes(p.marketplace.availability)) }));
 ---
 
 {GROUPS.map((group, index) => (

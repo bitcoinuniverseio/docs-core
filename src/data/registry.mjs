@@ -50,7 +50,7 @@ export const counts = snapshot.counts;
 /** Every protocol in the registry, marketplace or not, in registry order. */
 export const protocols = Object.values(snapshot.protocols);
 
-/** The 29 protocols that have a marketplace policy. */
+/** The protocols that have a marketplace policy. */
 export const marketplaceProtocols = protocols.filter((p) => p.marketplace !== null);
 
 /** The protocols Core reads but never trades. */
@@ -97,10 +97,10 @@ export const ACTION_LABELS = {
  */
 export const AVAILABILITY = {
   enabled: {
-    label: 'Enabled',
-    tone: 'live',
+    label: 'Supported',
+    tone: 'built',
     meaning:
-      'Switched on in the shipped build. The actions marked supported below are the ones Core can execute.',
+      'Core is built to do the actions marked Yes below. That does not say whether they are open right now.',
   },
   'feature-gated': {
     label: 'Feature-gated',

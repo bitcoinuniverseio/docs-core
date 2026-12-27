@@ -20,16 +20,16 @@ import {
   supportedActions,
 } from '../src/data/registry.mjs';
 
+// The day the snapshot was made from the live Core release. Change it together with the snapshot.
+const VERIFIED = '2026-12-27';
+
 const OUT = fileURLToPath(new URL('../src/content/docs/protocols/detail/', import.meta.url));
 
 function description(p) {
-  const availability = AVAILABILITY[p.marketplace.availability].label.toLowerCase();
   const supported = supportedActions(p);
-  const tradable = supported.has('buy') || supported.has('list');
-  const verb = tradable
-    ? `${supported.size} of the 13 marketplace actions are supported`
-    : 'no trading action is supported';
-  return `${p.displayName} on ${p.chain} in Core: ${availability}, ${verb}. The registry's source of truth, indexer, freshness, confirmation, and reorg policy, and its stated reason for every action that is unavailable.`;
+  return supported.has('buy') || supported.has('list')
+    ? `What Core is built to do with ${p.displayName}, what it is not, and how to see whether trading is open right now.`
+    : `What you can see of ${p.displayName} in Core, and why it cannot be traded there.`;
 }
 
 /*
@@ -104,15 +104,15 @@ import Provenance from '../../../../components/Provenance.astro';
   source="backend/packages/ecosystem-contracts/lib/protocols.js"
   chain="${p.chain}"
   network="mainnet"
-  lifecycle="${p.marketplace.availability}"
-  verified="2026-09-01"
+  lifecycle="${AVAILABILITY[p.marketplace.availability].label}"
+  verified="${VERIFIED}"
 />
 
 <ProtocolDetail id="${p.id}" />
 
 ## Read this alongside
 
-- [The support matrix](/docs-core/protocols/support-matrix/), for how ${p.displayName} compares with the other 28 marketplace protocols.
+- [The support matrix](/docs-core/protocols/support-matrix/), for how ${p.displayName} compares with the other ${marketplaceProtocols.length - 1} marketplace protocols.
 - [How to read a protocol row](/docs-core/protocols/how-to-read/), for what each value on this page means.
 - [Market safety](/docs-core/wallets/market-safety/), before acting on anything here.
 `;
