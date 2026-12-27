@@ -26,7 +26,7 @@ const GROUPS = [
   { title: 'Buy and sell', text: 'Made for trading in Core.', match: ['enabled'] },
   { title: 'Not open yet', text: 'Built, but usually switched off. You can look.', match: ['feature-gated', 'feature-gated-testnet-only'] },
   { title: 'Look only', text: 'You see prices and activity. You cannot trade it here.', match: ['read-only'] },
-].map((group) => ({ ...group, items: marketplaceProtocols.filter((p) => group.match.includes(p.marketplace.availability)) }));
+].map((group) => ({ ...group, items: marketplaceProtocols.filter((p) => p.id !== 'runes_native' && group.match.includes(p.marketplace.availability)) }));
 ---
 
 {GROUPS.map((group, index) => (

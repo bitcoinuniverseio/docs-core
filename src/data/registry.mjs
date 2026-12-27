@@ -50,7 +50,7 @@ export const counts = snapshot.counts;
 /** Every protocol in the registry, marketplace or not, in registry order. */
 export const protocols = Object.values(snapshot.protocols);
 
-/** The 29 protocols that have a marketplace policy. */
+/** The protocols that have a marketplace policy. */
 export const marketplaceProtocols = protocols.filter((p) => p.marketplace !== null);
 
 /** The protocols Core reads but never trades. */

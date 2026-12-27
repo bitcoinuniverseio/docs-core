@@ -8,7 +8,7 @@ portfolio, activity, and marketplace application at
 
 The most useful page is the
 [protocol support matrix](https://bitcoinuniverseio.github.io/docs-core/protocols/support-matrix/):
-all 29 marketplace protocols against all 13 marketplace actions, generated from
+every marketplace protocol against all 13 marketplace actions, generated from
 the Core protocol registry, with the registry's own stated reason for every
 action that is not supported.
 
@@ -54,7 +54,7 @@ npm test         # every gate that runs in CI, except the build and the audit
 npm run build    # also validates every internal link and anchor
 ```
 
-The 29 protocol pages are generated. Do not edit them by hand:
+The protocol pages are generated. Do not edit them by hand:
 
 ```bash
 node scripts/generate-protocol-pages.mjs
